@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BulaCart | Heritage & Delicacies of Bulacan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ================= VARIABLES & THEME ================= */
+        :root {
+            --primary: #004b93;
+            --primary-dark: #00366b;
+            --secondary: #f39c12;
+            --accent-red: #e74c3c;
+            --accent-red-dark: #c0392b;
+            --accent-green: #2ecc71;
+            --accent-blue: #3498db;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-light: #666666;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-light: #aaaaaa;
+            --border-color: #333333;
+            --shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: background 0.3s, color 0.3s; }
+        body { background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
+        
+        /* Scrollbar fix class - Applied when modals/drawers are open */
+        body.modal-open { overflow: hidden !important; padding-right: 0; } 
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { cursor: pointer; }
+
+        /* ================= NAVIGATION ================= */
+        header { position: sticky; top: 0; z-index: 1000; background: var(--card-bg); box-shadow: var(--shadow); }
+        .top-bar { background: var(--primary); color: white; padding: 6px 5%; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; }
+        .top-links { display: flex; gap: 15px; align-items: center; }
+        
+        .top-links select { background: transparent; color: white; border: none; outline: none; cursor: pointer; font-size: 0.8rem; padding: 2px; }
+        .top-links select option { background-color: #ffffff; color: #333333; } 
+        
+        .main-nav { padding: 15px 5%; display: flex; align-items: center; gap: 30px; }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; flex-shrink: 0; cursor: pointer; }
+        .logo i { color: var(--secondary); }
+        
+        .search-container { flex: 1; display: flex; justify-content: center; }
+        .search-bar { width: 100%; max-width: 600px; display: flex; position: relative; }
+        .search-bar input { width: 100%; padding: 12px 20px; border: 2px solid var(--border-color); border-radius: 50px; outline: none; background: var(--bg-color); color: var(--text-color); padding-right: 50px; }
+        .search-bar input:focus { border-color: var(--primary); background: var(--card-bg); }
+        .search-bar button { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; background: var(--primary); color: white; border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .search-bar button:hover { background: var(--primary-dark); }
+
+        .nav-icons { display: flex; gap: 25px; align-items: center; font-size: 1.3rem; color: var(--text-color); }
+        .icon-wrap { position: relative; cursor: pointer; transition: 0.2s; }
+        .icon-wrap:hover { color: var(--primary); transform: scale(1.1); }
+        .badge-count { position: absolute; top: -8px; right: -8px; background: var(--accent-red); color: white; font-size: 0.7rem; font-weight: bold; padding: 2px 6px; border-radius: 10px; border: 2px solid var(--card-bg); }
+
+        /* ================= HERO SECTION ================= */
+        .hero { 
+            height: 85vh; 
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('https://upload.wikimedia.org/wikipedia/commons/d/d2/Barasoain_Church_Front_View.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            color: white; 
+            text-align: center; 
+            padding: 20px;
+        }
+        .hero h1 { font-size: 4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 4px 10px rgba(0,0,0,0.5); margin-bottom: 15px; animation: fadeInUp 0.8s ease; }
+        .hero p { font-size: 1.5rem; margin-bottom: 30px; font-weight: 300; max-width: 700px; text-shadow: 0 2px 5px rgba(0,0,0,0.5); animation: fadeInUp 1s ease; }
+        .cta-btn { background: var(--secondary); color: white; padding: 15px 40px; font-size: 1.1rem; border-radius: 50px; font-weight: 700; border: none; box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4); transition: transform 0.2s; animation: fadeInUp 1.2s ease; cursor: pointer; }
+        .cta-btn:hover { transform: translateY(-3px) scale(1.05); background: #e67e22; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= MAIN LAYOUT ================= */
+        .container { display: flex; padding: 40px 5%; gap: 30px; max-width: 1400px; margin: 0 auto; }
+        
+        aside { width: 280px; flex-shrink: 0; }
+        
+        .filter-card { 
+            background: var(--card-bg); 
+            padding: 0; 
+            border-radius: var(--radius); 
+            box-shadow: var(--shadow); 
+            position: sticky; 
+            top: 100px; 
+            overflow: hidden; 
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .filter-header-main {
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-content-scroll {
+            padding: 10px 15px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        
+        .filter-content-scroll::-webkit-scrollbar { width: 6px; }
+        .filter-content-scroll::-webkit-scrollbar-track { background: var(--bg-color); }
+        .filter-content-scroll::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+        .filter-content-scroll::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        .location-category {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            font-weight: 700;
+            margin: 15px 0 8px 5px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .filter-list li { 
+            padding: 10px 15px; 
+            margin: 2px 0; 
+            cursor: pointer; 
+            border-radius: 50px; 
+            font-size: 0.9rem; 
+            color: var(--text-color); 
+            transition: all 0.2s; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .filter-list li:hover { background: var(--bg-color); color: var(--primary); padding-left: 20px; }
+        .filter-list li.active { background: var(--primary); color: white; font-weight: 600; box-shadow: 0 4px 10px rgba(0,75,147,0.3); padding-left: 20px; }
+
+        main { flex: 1; }
+        
+        /* Banners */
+        .banners-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .promo-banner { height: 160px; border-radius: var(--radius); padding: 25px; color: white; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; box-shadow: var(--shadow); cursor: pointer; transition: 0.3s; }
+        .promo-banner:hover { transform: translateY(-5px); }
+        .promo-banner h2 { font-size: 1.8rem; font-weight: 800; z-index: 2; }
+        .promo-banner p { z-index: 2; opacity: 0.9; }
+        .promo-banner i { position: absolute; right: -20px; bottom: -20px; font-size: 8rem; opacity: 0.2; z-index: 1; }
+
+        .section-header { margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
+        .section-title { font-size: 1.5rem; font-weight: 700; color: var(--primary); border-left: 5px solid var(--secondary); padding-left: 15px; }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+        
+        /* ================= PRODUCT CARD & BADGES ================= */
+        .product-card { background: var(--card-bg); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; border: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.12); border-color: var(--primary); }
+        
+        .product-img-wrap { position: relative; width: 100%; padding-top: 100%; overflow: hidden; background: #f0f0f0; }
+        .product-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .product-card:hover .product-img { transform: scale(1.1) rotate(1deg); }
+        
+        /* Badges */
+        .badge-sale { 
+            position: absolute; top: 12px; left: 12px; 
+            background: linear-gradient(135deg, #ff416c, #ff4b2b); 
+            color: white; font-size: 0.7rem; font-weight: 800; 
+            padding: 5px 12px; border-radius: 20px; z-index: 2; 
+            box-shadow: 0 4px 10px rgba(255, 65, 108, 0.4);
+            letter-spacing: 0.5px;
+        }
+        .badge-shipping { 
+            position: absolute; bottom: 12px; left: 12px; 
+            background: rgba(255, 255, 255, 0.85); 
+            color: #00b894; font-size: 0.7rem; font-weight: 700; 
+            padding: 5px 10px; border-radius: 20px; z-index: 2; 
+            backdrop-filter: blur(4px); border: 1px solid rgba(0, 184, 148, 0.3);
+            display: flex; align-items: center; gap: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+        .product-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.8em; color: var(--text-color); }
+        
+        .product-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .stars { 
+            color: var(--secondary); font-size: 0.85rem; font-weight: 600; 
+            display: flex; align-items: center; gap: 4px; 
+            background: rgba(243, 156, 18, 0.1); padding: 3px 8px; border-radius: 12px; 
+        }
+        .sold-count { font-size: 0.75rem; color: var(--text-light); font-weight: 500; background: var(--bg-color); padding: 3px 8px; border-radius: 12px; border: 1px solid var(--border-color); }
+
+        .product-city { font-size: 0.8rem; color: var(--text-light); display: flex; align-items: center; gap: 5px; margin-bottom: 15px; opacity: 0.8;}
+
+        .price-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+        .price { color: var(--primary); font-weight: 800; font-size: 1.3rem; }
+        
+        /* Buttons */
+        .btn-group-card { display: flex; gap: 8px; align-items: center; }
+        .btn-see-more {
+            background: transparent; color: var(--primary); font-size: 0.8rem; font-weight: 600;
+            border: 1px solid var(--primary); padding: 6px 12px; border-radius: 20px; transition: 0.3s;
+        }
+        .btn-see-more:hover { background: var(--primary); color: white; }
+
+        .btn-add-cart { background: var(--primary); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,75,147,0.3); }
+        .btn-add-cart:hover { background: var(--primary-dark); transform: scale(1.1); }
+
+        /* ================= NEW ATTRACTIVE BROWSE BUTTON ================= */
+        .browse-more-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 50px 0;
+            padding-bottom: 20px;
+        }
+
+        .btn-browse-more {
+            background: linear-gradient(45deg, var(--secondary), #ff6b6b, var(--secondary));
+            background-size: 200% 200%;
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(243, 156, 18, 0.4);
+            animation: gradientShift 3s ease infinite, pulseBtn 2s infinite;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-browse-more:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(243, 156, 18, 0.6);
+        }
+
+        .btn-browse-more:active {
+            transform: translateY(2px);
+        }
+
+        @keyframes gradientShift { 
+            0% {background-position: 0% 50%} 
+            50% {background-position: 100% 50%} 
+            100% {background-position: 0% 50%} 
+        }
+
+        @keyframes pulseBtn { 
+            0% {box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7)} 
+            70% {box-shadow: 0 0 0 20px rgba(243, 156, 18, 0)} 
+            100% {box-shadow: 0 0 0 0 rgba(243, 156, 18, 0)} 
+        }
+
+        /* ================= EXPANDED PRODUCT MODAL ================= */
+        .product-modal-content {
+            max-width: 900px !important;
+            padding: 0 !important;
+            overflow: hidden;
+        }
+        .pm-layout { display: flex; flex-direction: row; min-height: 500px; }
+        
+        .pm-image-container { 
+            flex: 1; 
+            position: relative; 
+            background: var(--bg-color); 
+            display: flex; align-items: center; justify-content: center; 
+        }
+        .pm-image-container img { width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0; }
+        
+        .pm-details { 
+            flex: 1.2; 
+            padding: 40px; 
+            display: flex; flex-direction: column; 
+            background: var(--card-bg);
+            overflow-y: auto;
+        }
+        
+        .pm-title { font-size: 2rem; font-weight: 800; color: var(--primary); margin-bottom: 10px; line-height: 1.2; }
+        .pm-city { font-size: 1rem; color: var(--text-light); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+        
+        .pm-meta-row { display: flex; gap: 15px; margin-bottom: 25px; }
+        .pm-meta-box { background: var(--bg-color); padding: 8px 15px; border-radius: 10px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem;}
+        
+        .pm-price { font-size: 2.2rem; font-weight: 800; color: var(--accent-red); margin-bottom: 25px; display: flex; align-items: center; gap: 15px; }
+        .pm-price-badge { background: linear-gradient(135deg, #11998e, #38ef7d); color: white; font-size: 0.8rem; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px;}
+        
+        .pm-desc-container { margin-bottom: 30px; flex: 1; }
+        .pm-desc-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; border-bottom: 2px solid var(--bg-color); padding-bottom: 5px;}
+        .pm-desc-text { font-size: 0.95rem; line-height: 1.8; color: var(--text-light); text-align: justify; }
+        
+        .pm-action-row { display: flex; gap: 15px; margin-top: auto; }
+        .pm-btn-cart { flex: 1; background: var(--primary); color: white; padding: 15px; border-radius: 12px; border: none; font-size: 1.1rem; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 10px; transition: 0.3s; box-shadow: 0 8px 20px rgba(0,75,147,0.3); }
+        .pm-btn-cart:hover { background: var(--primary-dark); transform: translateY(-3px); }
+        
+        /* ================= OVERWHELMING WISHLIST UI ================= */
+        .pm-btn-wish { 
+            width: 60px; height: 60px; 
+            border: 2px solid #e74c3c; 
+            background: white; 
+            color: #e74c3c; 
+            border-radius: 15px; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 1.5rem; 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .pm-btn-wish:hover { 
+            transform: scale(1.1); 
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white; 
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.5);
+            border-color: transparent;
+        }
+
+        .pm-btn-wish.wish-active {
+            animation: heartBeatExplosion 0.8s forwards ease-in-out;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border-color: transparent;
+        }
+
+        .pm-btn-wish.wish-active::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 150%; height: 150%;
+            background: rgba(231, 76, 60, 0.4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleBurst 0.6s ease-out;
+            z-index: -1;
+        }
+
+        .pm-btn-wish.wish-active::after {
+            content: '\f004'; /* FontAwesome Heart */
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            font-size: 2.5rem;
+            color: #fff;
+            opacity: 0;
+            animation: floatingHeart 0.8s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes heartBeatExplosion {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            40% { transform: scale(0.9); }
+            60% { transform: scale(1.2); box-shadow: 0 0 50px rgba(231, 76, 60, 0.8); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes rippleBurst {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+        }
+
+        @keyframes floatingHeart {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+        }
+
+        /* ================= OTHER EXISTING STYLES ================= */
+        #toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 4000; display: flex; flex-direction: column; gap: 12px; width: 90%; max-width: 400px; }
+        .toast { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); color: #333; padding: 16px 20px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 15px; opacity: 0; transform: translateY(-20px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid rgba(0,0,0,0.05); position: relative; overflow: hidden; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; }
+        .toast.success::before { background: var(--accent-green); }
+        .toast.success .toast-icon-bg { background: rgba(46, 204, 113, 0.1); color: var(--accent-green); }
+        .toast.error::before { background: var(--accent-red); }
+        .toast.error .toast-icon-bg { background: rgba(231, 76, 60, 0.1); color: var(--accent-red); }
+        .toast.info::before { background: var(--accent-blue); }
+        .toast.info .toast-icon-bg { background: rgba(52, 152, 219, 0.1); color: var(--accent-blue); }
+        .toast-icon-bg { width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+        .toast-content { display: flex; flex-direction: column; }
+        .toast-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; }
+        .toast-msg { font-size: 0.85rem; color: #555; }
+
+        .chatbot-toggler { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: var(--primary); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 5px 15px rgba(0,75,147,0.4); z-index: 1500; transition: all 0.3s; }
+        .chatbot-toggler:hover { transform: scale(1.1) rotate(10deg); }
+        .chatbot-tooltip { position: fixed; bottom: 40px; right: 100px; background: white; padding: 10px 15px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); font-size: 0.85rem; font-weight: 600; color: var(--text-color); z-index: 1499; display: flex; align-items: center; gap: 5px; animation: float 3s ease-in-out infinite; }
+        .chatbot-tooltip::after { content: ''; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 8px solid white; }
+        @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
+        .chatbot-container { position: fixed; bottom: 100px; right: 30px; width: 380px; height: 500px; background: var(--card-bg); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; display: none; flex-direction: column; z-index: 1500; border: 1px solid var(--border-color); animation: slideInUp 0.3s ease; }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .chatbot-header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 20px; display: flex; align-items: center; gap: 15px; }
+        .bot-avatar { width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.2rem; }
+        .bot-info h4 { font-size: 1.1rem; margin-bottom: 2px; }
+        .bot-info span { font-size: 0.8rem; opacity: 0.8; display: flex; align-items: center; gap: 5px; }
+        .bot-info span::before { content: ''; width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; display: block; }
+        .chat-box { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; background: var(--bg-color); }
+        .msg { padding: 12px 16px; border-radius: 18px; max-width: 80%; font-size: 0.95rem; line-height: 1.4; position: relative; }
+        .msg.bot { background: var(--card-bg); color: var(--text-color); align-self: flex-start; border-bottom-left-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .chat-input-area { padding: 15px; background: var(--card-bg); border-top: 1px solid var(--border-color); display: flex; gap: 10px; }
+        .chat-input-area input { flex: 1; padding: 12px; border-radius: 25px; border: 1px solid var(--border-color); background: var(--bg-color); outline: none; color: var(--text-color); }
+        .chat-input-area button { width: 45px; height: 45px; border-radius: 50%; background: var(--primary); color: white; border: none; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .chat-input-area button:hover { background: var(--primary-dark); transform: scale(1.05); }
+
+        /* ================= DRAWER & MODAL STYLES (Cart & Wishlist) ================= */
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; opacity: 0; visibility: hidden; transition: 0.3s; backdrop-filter: blur(2px); }
+        .overlay.active { opacity: 1; visibility: visible; }
+        
+        .drawer { position: fixed; top: 0; right: -400px; width: 400px; max-width: 100%; height: 100vh; background: var(--card-bg); z-index: 2001; transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1); box-shadow: -5px 0 25px rgba(0,0,0,0.15); display: flex; flex-direction: column; }
+        .drawer.active { right: 0; }
+        
+        /* Wishlist Specific Drawer */
+        .wishlist-header { 
+            padding: 20px; 
+            border-bottom: 1px solid var(--border-color); 
+            display: flex; justify-content: space-between; align-items: center; 
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-red-dark));
+            color: white;
+        }
+        .wishlist-body { flex: 1; overflow-y: auto; overflow-x: hidden; min-height: 0; padding: 20px; background: var(--bg-color); }
+        
+        .wishlist-item { 
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex; gap: 15px; 
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .wishlist-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent-red); }
+        .wishlist-item img { width: 80px; height: 80px; border-radius: 8px; object-fit: cover; }
+        .wishlist-item-details { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .wishlist-item-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; color: var(--text-color); }
+        .wishlist-item-price { color: var(--accent-red); font-weight: 700; font-size: 1.1rem; }
+        .wishlist-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+        
+        .btn-wish-action { 
+            padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: none; transition: 0.2s; 
+            display: flex; align-items: center; gap: 5px;
+        }
+        .btn-wish-remove { background: #fee; color: var(--accent-red); }
+        .btn-wish-remove:hover { background: var(--accent-red); color: white; }
+        .btn-wish-cart { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(0,75,147,0.2); }
+        .btn-wish-cart:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        /* Cart Specific Drawer */
+        .cart-header { padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .cart-body { flex: 1; overflow-y: auto; overflow-x: hidden; min-height: 0; padding: 20px; }
+        .cart-item { display: flex; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+        .cart-item img { width: 80px; height: 80px; border-radius: 8px; object-fit: cover; }
+        .cart-item-details { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .cart-item-title { font-weight: 600; font-size: 0.95rem; }
+        .cart-item-price { color: var(--primary); font-weight: 700; }
+        .cart-remove-btn { color: var(--accent-red); background: none; border: none; font-size: 0.9rem; align-self: flex-start; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .cart-footer { padding: 25px; background: var(--bg-color); border-top: 1px solid var(--border-color); }
+        .cart-total-row { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; color: var(--text-color); }
+        .checkout-btn { width: 100%; background: var(--primary); color: white; padding: 15px; border-radius: 10px; border: none; font-weight: 600; font-size: 1rem; transition: 0.3s; }
+        .checkout-btn:hover { background: var(--primary-dark); letter-spacing: 1px; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 3000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-content { background: var(--card-bg); padding: 30px; border-radius: 15px; width: 90%; max-width: 600px; position: relative; animation: slideUp 0.3s ease; display: flex; flex-direction: column; max-height: 90vh; overflow-y: auto; }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .payment-list { display: flex; flex-direction: column; gap: 0; margin-top: 10px; }
+        .payment-option-wrapper { margin-bottom: 12px; display: flex; flex-direction: column; }
+        .payment-option { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer; background: var(--card-bg); transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1); position: relative; overflow: hidden; z-index: 2; }
+        .payment-option:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); background: var(--bg-color); }
+        .payment-option.selected { border: 2px solid var(--primary); background: rgba(0, 75, 147, 0.03); border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 1px solid transparent; }
+        .payment-form { display: none; padding: 20px; background: var(--bg-color); border: 2px solid var(--primary); border-top: none; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-light); margin-bottom: 5px; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.95rem; outline: none; background: var(--card-bg); color: var(--text-color); }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 75, 147, 0.1); }
+        .form-row { display: flex; gap: 15px; }
+        .radio-indicator { height: 22px; width: 22px; border: 2px solid #bbb; border-radius: 50%; margin-right: 18px; position: relative; flex-shrink: 0; transition: 0.2s; }
+        .payment-option.selected .radio-indicator { border-color: var(--primary); }
+        .payment-option.selected .radio-indicator::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; background: var(--primary); border-radius: 50%; animation: popIn 0.2s ease; }
+        @keyframes popIn { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
+        .pay-info { flex: 1; display: flex; flex-direction: column; }
+        .pay-name { font-weight: 600; font-size: 1rem; color: var(--text-color); display: flex; align-items: center; gap: 8px; }
+        .pay-desc { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+        .brand-logo { height: 26px; width: auto; object-fit: contain; }
+        .gcash-text { color: #007DFE; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px; }
+        .paypal-text { font-weight: 800; font-style: italic; font-size: 1.1rem; }
+        .pp-blue-dark { color: #003087; }
+        .pp-blue-light { color: #009cde; }
+        .card-icons-row { display: flex; gap: 8px; font-size: 1.6rem; }
+        .cash-icon { color: #2ecc71; font-size: 1.4rem; background: rgba(46, 204, 113, 0.1); padding: 8px; border-radius: 8px; }
+        .address-box { width: 100%; padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-color); color:var(--text-color); resize: vertical; margin-top: 5px; font-family: 'Poppins', sans-serif; }
+        .address-box:focus { border-color: var(--primary); outline: none; }
+        .close-modal { position: absolute; right: 20px; top: 20px; cursor: pointer; font-size: 1.5rem; color: var(--text-light); z-index: 10; }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.5rem; }
+            .container { flex-direction: column; padding: 20px; }
+            aside { width: 100%; }
+            .filter-card { position: static; max-height: 400px; }
+            .top-bar { flex-direction: column; gap: 10px; }
+            .main-nav { flex-direction: column; gap: 15px; }
+            .search-bar { width: 100%; }
+            .chatbot-container { width: 90%; right: 5%; bottom: 100px; height: 60vh; }
+            .chatbot-tooltip { display: none; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <div id="toast-container"></div>
+
+    <div class="top-bar">
+        <div class="top-links">
+            <a href="#" onclick="showDownloadAppMsg(); return false;" data-lang-key="download_app"><i class="fas fa-mobile-alt"></i> Download App</a>
+            <a href="#" data-lang-key="seller_centre">Seller Centre</a>
+        </div>
+        <div class="top-links">
+            <span onclick="toggleTheme()" style="cursor:pointer;"><i class="fas fa-moon"></i> <span data-lang-key="theme">Theme</span></span>
+            <span>|</span>
+            <select id="lang-select" onchange="changeLanguage()">
+                <option value="en">English</option>
+                <option value="fil">Filipino</option>
+                <option value="jp">Japanese</option>
+                <option value="zh">Chinese</option>
+                <option value="ru">Russian</option>
+            </select>
+            <select id="currency-select" onchange="updateCurrency()">
+                <option value="PHP">PHP ₱</option>
+                <option value="USD">USD $</option>
+                <option value="JPY">JPY ¥</option>
+                <option value="EUR">EUR €</option>
+                <option value="CNY">CNY ¥</option>
+            </select>
+            <span onclick="openLogin()" id="login-link-span" style="cursor:pointer;"><i class="fas fa-user-circle"></i> <span data-lang-key="login">Login</span></span>
+        </div>
+    </div>
+
+    <header>
+        <div class="main-nav">
+            <div class="logo" onclick="navigateToHome()">
+                <i class="fas fa-shopping-bag"></i> BulaCart
+            </div>
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for delicacies, jewelry..." data-lang-placeholder="search_placeholder" onkeypress="handleSearchEnter(event)">
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="nav-icons">
+                <div class="icon-wrap" onclick="toggleWishlist()">
+                    <i class="far fa-heart"></i>
+                    <span class="badge-count" id="wishlist-count">0</span>
+                </div>
+                <div class="icon-wrap" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="home-view">
+        <section class="hero" id="home">
+            <h1 data-lang-key="hero_title">Experience Bulacan</h1>
+            <p data-lang-key="hero_desc">From the sweetness of Pastillas to the brilliance of Fireworks. Shop authentic heritage products.</p>
+            <button class="cta-btn" onclick="scrollToShop()"><span data-lang-key="start_shopping">Start Shopping</span> <i class="fas fa-arrow-right"></i></button>
+        </section>
+        
+        <div class="container" style="display: block;">
+            <div class="section-header">
+                <div class="section-title" data-lang-key="daily_discover">Daily Discover</div>
+            </div>
+            <div class="product-grid" id="home-grid"></div>
+
+            <div class="browse-more-container">
+                <button class="btn-browse-more" onclick="scrollToShop()" data-lang-key="browse_more">
+                    Want to browse more? Click here!! <i class="fas fa-angle-double-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="shop-view" style="display: none;">
+        <div class="container" id="shop">
+            <aside>
+                <div class="filter-card">
+                    <div class="filter-header-main">
+                        <i class="fas fa-map-marked-alt"></i> <span data-lang-key="locations">Locations</span>
+                    </div>
+                    
+                    <div class="filter-content-scroll">
+                        <div style="margin-bottom: 5px;">
+                            <ul class="filter-list">
+                                <li class="active" onclick="filterByCity('All', this)">
+                                    <span>All Bulacan</span> <i class="fas fa-check-circle" style="opacity:0.5"></i>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="location-category">🏙️ Cities (4)</div>
+                        <ul class="filter-list" id="city-filters">
+                            <li onclick="filterByCity('Malolos', this)">Malolos</li>
+                            <li onclick="filterByCity('Meycauayan', this)">Meycauayan</li>
+                            <li onclick="filterByCity('San Jose del Monte', this)">San Jose del Monte</li>
+                            <li onclick="filterByCity('Baliwag', this)">Baliwag</li>
+                        </ul>
+
+                        <div class="location-category">🏘️ Municipalities (20)</div>
+                        <ul class="filter-list" id="muni-filters">
+                            <li onclick="filterByCity('Angat', this)">Angat</li>
+                            <li onclick="filterByCity('Balagtas', this)">Balagtas</li>
+                            <li onclick="filterByCity('Bocaue', this)">Bocaue</li>
+                            <li onclick="filterByCity('Bulakan', this)">Bulakan</li>
+                            <li onclick="filterByCity('Bustos', this)">Bustos</li>
+                            <li onclick="filterByCity('Calumpit', this)">Calumpit</li>
+                            <li onclick="filterByCity('DRT', this)">Doña Remedios Trinidad</li>
+                            <li onclick="filterByCity('Guiguinto', this)">Guiguinto</li>
+                            <li onclick="filterByCity('Hagonoy', this)">Hagonoy</li>
+                            <li onclick="filterByCity('Marilao', this)">Marilao</li>
+                            <li onclick="filterByCity('Norzagaray', this)">Norzagaray</li>
+                            <li onclick="filterByCity('Obando', this)">Obando</li>
+                            <li onclick="filterByCity('Pandi', this)">Pandi</li>
+                            <li onclick="filterByCity('Paombong', this)">Paombong</li>
+                            <li onclick="filterByCity('Plaridel', this)">Plaridel</li>
+                            <li onclick="filterByCity('Pulilan', this)">Pulilan</li>
+                            <li onclick="filterByCity('San Ildefonso', this)">San Ildefonso</li>
+                            <li onclick="filterByCity('San Miguel', this)">San Miguel</li>
+                            <li onclick="filterByCity('San Rafael', this)">San Rafael</li>
+                            <li onclick="filterByCity('Santa Maria', this)">Santa Maria</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <main>
+                <div class="banners-grid">
+                    <div class="promo-banner" style="background: linear-gradient(135deg, #ff9966, #ff5e62);">
+                        <h2 data-lang-key="flash_sale">Flash Sale</h2>
+                        <p data-lang-key="flash_desc">Up to 70% off on Delicacies</p>
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="promo-banner" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+                        <h2 data-lang-key="free_shipping">Free Shipping</h2>
+                        <p data-lang-key="shipping_desc">On orders above ₱500</p>
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <div class="section-title" data-lang-key="daily_discover">All Products</div>
+                    <div style="font-size: 0.9rem; color: var(--text-light); cursor: pointer;"><span data-lang-key="view_all">View All</span> <i class="fas fa-chevron-right"></i></div>
+                </div>
+                
+                <div class="product-grid" id="product-grid">
+                    </div>
+            </main>
+        </div>
+    </div>
+
+    <footer style="background: var(--card-bg); padding: 50px 5%; margin-top: 50px; border-top: 1px solid var(--border-color); text-align: center;">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div style="font-size: 2rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">BulaCart</div>
+            <p style="color: var(--text-light); margin-bottom: 20px;">The #1 Online Marketplace for Bulacan's Finest Products.</p>
+            <div style="display: flex; justify-content: center; gap: 20px; font-size: 1.5rem; color: var(--primary); margin-bottom: 30px;">
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+            </div>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-light);">© 2026 BulaCart. Made with <i class="fas fa-heart" style="color:red;"></i> in Bulacan.</p>
+    </footer>
+
+    <div class="chatbot-tooltip" onclick="toggleChatbot()">
+        <span data-lang-key="chat_help">Need assistance? Chat me!</span> <i class="fas fa-caret-right"></i>
+    </div>
+    <div class="chatbot-toggler" onclick="toggleChatbot()">
+        <i class="fas fa-comment-dots" style="font-size: 1.8rem;"></i>
+    </div>
+    
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header">
+            <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+            <div class="bot-info">
+                <h4>BulaBot AI</h4>
+                <span>Online</span>
+            </div>
+            <i class="fas fa-times" onclick="toggleChatbot()" style="margin-left: auto; cursor: pointer;"></i>
+        </div>
+        <div class="chat-box" id="chat-box">
+            <div class="msg bot">Hello! I am BulaBot. Ask me about Bulacan products like Pastillas or Fireworks!</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div class="modal" id="product-modal">
+        <div class="modal-content product-modal-content">
+            <span class="close-modal" onclick="closeProductModal()">×</span>
+            <div class="pm-layout">
+                <div class="pm-image-container">
+                    <img id="pm-img" src="" alt="Product">
+                    <div class="badge-sale" id="pm-badge-sale" style="display:none; font-size: 0.9rem; padding: 8px 15px;">BEST SELLER</div>
+                </div>
+                <div class="pm-details">
+                    <div class="pm-city" id="pm-city"><i class="fas fa-map-marker-alt"></i> Location</div>
+                    <h2 class="pm-title" id="pm-title">Product Name</h2>
+                    
+                    <div class="pm-meta-row">
+                        <div class="pm-meta-box"><span class="stars"><i class="fas fa-star"></i> <span id="pm-rating">4.5</span></span></div>
+                        <div class="pm-meta-box"><i class="fas fa-shopping-bag" style="color:var(--primary)"></i> <span id="pm-sold">0 Sold</span></div>
+                        <div class="pm-meta-box"><i class="fas fa-truck" style="color:#2ecc71"></i> <span data-lang-key="pm_free_ship">Free Shipping</span></div>
+                    </div>
+                    
+                    <div class="pm-price">
+                        <span id="pm-price">₱0.00</span>
+                        <div class="pm-price-badge" data-lang-key="pm_in_stock">In Stock</div>
+                    </div>
+                    
+                    <div class="pm-desc-container">
+                        <div class="pm-desc-title" data-lang-key="pm_product_desc">Product Description</div>
+                        <div class="pm-desc-text" id="pm-desc">Loading description...</div>
+                    </div>
+                    
+                    <div class="pm-action-row">
+                        <button class="pm-btn-cart" id="pm-add-cart-btn"><i class="fas fa-cart-plus"></i> <span data-lang-key="pm_add_cart">Add to Cart</span></button>
+                        <button class="pm-btn-wish" id="pm-wish-btn" onclick="addToWishlistFromModal(this)"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeAllDrawers()"></div>
+
+    <div class="drawer" id="wishlist-drawer">
+        <div class="wishlist-header">
+            <h2><i class="fas fa-heart"></i> <span data-lang-key="my_wishlist">My Wishlist</span></h2>
+            <i class="fas fa-times" onclick="toggleWishlist()" style="cursor: pointer; font-size: 1.2rem;"></i>
+        </div>
+        <div class="wishlist-body" id="wishlist-items">
+            </div>
+    </div>
+
+    <div class="drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-basket"></i> <span data-lang-key="my_cart">My Cart</span></h2>
+            <i class="fas fa-times" onclick="toggleCart()" style="cursor: pointer; font-size: 1.2rem;"></i>
+        </div>
+        <div class="cart-body" id="cart-items">
+            </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span data-lang-key="total_payment">Total Payment</span>
+                <span id="cart-total-price">₱0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()" data-lang-key="checkout">Checkout</button>
+        </div>
+    </div>
+
+    <div class="modal" id="login-modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <span onclick="closeLogin()" class="close-modal">×</span>
+            <div style="margin-bottom: 20px;">
+                <i class="fas fa-shopping-bag" style="font-size: 3rem; color: var(--primary);"></i>
+                <h2 style="color: var(--primary); margin-top: 10px;">Welcome Back</h2>
+                <p style="color: var(--text-light); font-size: 0.9rem;">Login to continue shopping</p>
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label>Email / Username</label>
+                <input type="text" id="login-email" class="form-control" placeholder="user@example.com">
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label>Password</label>
+                <input type="password" id="login-pass" class="form-control" placeholder="••••••••">
+            </div>
+            <button class="checkout-btn" onclick="performLogin()">Login</button>
+            <p style="margin-top: 15px; font-size: 0.8rem; color: var(--text-light);">
+                Don't have an account? <span style="color: var(--primary); cursor: pointer; font-weight: 600;">Sign Up</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <span onclick="closeCheckout()" style="position:absolute; right:20px; top:20px; cursor:pointer; font-size:1.5rem; color:var(--text-light); z-index:10;">×</span>
+            <h2 style="margin-bottom:20px; color:var(--primary);" data-lang-key="confirm_order">Confirm Order</h2>
+            
+            <div style="margin-bottom: 25px;">
+                <h4 style="margin-bottom:15px; display:flex; align-items:center; gap:8px; color:var(--text-color);">
+                    <i class="fas fa-wallet" style="color:var(--primary);"></i> <span data-lang-key="pay_method">Payment Method</span>
+                </h4>
+                
+                <div class="payment-list">
+                    <div class="payment-option-wrapper">
+                        <div class="payment-option selected" onclick="selectPayment(this, 'gcash')">
+                            <div class="radio-indicator"></div>
+                            <div class="pay-info">
+                                <span class="pay-name gcash-text">GCash</span>
+                                <span class="pay-desc">Pay instantly via GCash</span>
+                            </div>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/GCash_logo.svg" alt="GCash" class="brand-logo">
+                        </div>
+                        <div id="gcash-form" class="payment-form" style="display: block;">
+                            <div class="form-group">
+                                <label>GCash Mobile Number</label>
+                                <input type="tel" id="gcash-number" class="form-control" placeholder="09xxxxxxxxx">
+                            </div>
+                            <div style="font-size: 0.8rem; color: #888; display:flex; align-items:center; gap:5px;">
+                                <i class="fas fa-shield-alt"></i> Secured by GCash
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-option-wrapper">
+                        <div class="payment-option" onclick="selectPayment(this, 'paypal')">
+                            <div class="radio-indicator"></div>
+                            <div class="pay-info">
+                                <span class="pay-name paypal-text"><span class="pp-blue-dark">Pay</span><span class="pp-blue-light">Pal</span></span>
+                                <span class="pay-desc">Safe payment online</span>
+                            </div>
+                            <i class="fab fa-paypal" style="color:#003087; font-size:1.6rem;"></i>
+                        </div>
+                        <div id="paypal-form" class="payment-form">
+                            <div class="form-group">
+                                <label>PayPal Email Address</label>
+                                <input type="email" id="paypal-email" class="form-control" placeholder="you@example.com">
+                            </div>
+                            <div style="font-size: 0.8rem; color: #888;">
+                                You will be redirected to PayPal to complete your purchase securely.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-option-wrapper">
+                        <div class="payment-option" onclick="selectPayment(this, 'card')">
+                            <div class="radio-indicator"></div>
+                            <div class="pay-info">
+                                <span class="pay-name">Credit / Debit Card</span>
+                                <span class="pay-desc">Supports Visa, MC, Amex</span>
+                            </div>
+                            <div class="card-icons-row">
+                                <i class="fab fa-cc-visa" style="color:#1A1F71;"></i>
+                                <i class="fab fa-cc-mastercard" style="color:#EB001B;"></i>
+                            </div>
+                        </div>
+                        <div id="card-form" class="payment-form">
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" id="card-number" class="form-control" placeholder="0000 0000 0000 0000">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group" style="flex:1">
+                                    <label>Expiry Date</label>
+                                    <input type="text" id="card-expiry" class="form-control" placeholder="MM/YY">
+                                </div>
+                                <div class="form-group" style="flex:1">
+                                    <label>CVV</label>
+                                    <input type="text" id="card-cvv" class="form-control" placeholder="123">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" id="card-name" class="form-control" placeholder="JUAN DELA CRUZ">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-option-wrapper">
+                        <div class="payment-option" onclick="selectPayment(this, 'cod')">
+                            <div class="radio-indicator"></div>
+                            <div class="pay-info">
+                                <span class="pay-name">Cash on Delivery</span>
+                                <span class="pay-desc">Pay when you receive the item</span>
+                            </div>
+                            <i class="fas fa-hand-holding-usd cash-icon"></i>
+                        </div>
+                        <div id="cod-form" class="payment-form">
+                            <div class="form-group">
+                                <label>Contact Number (For Delivery)</label>
+                                <input type="tel" id="cod-contact" class="form-control" placeholder="09xxxxxxxxx">
+                            </div>
+                            <div style="font-size: 0.8rem; color: #888;">
+                                <i class="fas fa-info-circle"></i> Please ensure your address below is correct. Our rider will call you upon arrival.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 25px;">
+                <h4 style="margin-bottom:10px;" data-lang-key="shipping_address">Shipping Address</h4>
+                <textarea id="global-address" class="address-box" rows="3">Bulacan State University, Malolos City, Bulacan</textarea>
+            </div>
+            
+            <button class="checkout-btn" onclick="processPayment()" data-lang-key="place_order">Place Order Now</button>
+        </div>
+    </div>
+
+    <script>
+        // ================= CONFIGURATION =================
+        const GROQ_API_KEY = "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";
+
+        // ================= DATA =================
+        const products = [
+            // ----- CITIES (8 Items each x 4 Cities = 32 Items) -----
+            // Malolos
+            { id: 1, name: "Eurobake Inipit de Leche", city: "Malolos", price: 180, sold: "2.1k", rating: 4.8, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtykTXwziy-wH1TZWlDNOWutOIsMNUkQA_Xg&s" },
+            { id: 2, name: "Cheesy Ensaymada", city: "Malolos", price: 450, sold: "1.2k", rating: 4.9, img: "https://www.womanscribbles.net/wp-content/uploads/2025/04/ensaymada-18-720x405.jpg" },
+            { id: 3, name: "Empanada de Kaliskis", city: "Malolos", price: 250, sold: "800", rating: 4.7, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Empanda_De_Kaliskis.jpg/500px-Empanda_De_Kaliskis.jpg" },
+            { id: 4, name: "Malolos Longganisa (1 Dozen)", city: "Malolos", price: 320, sold: "1.5k", rating: 4.8, img: "https://scontent.fcrk1-5.fna.fbcdn.net/v/t39.30808-6/305700121_606771814495136_1378398628156507625_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGOlpOCYEI6qqcye6dY1xMYWTOdbAg6GbxZM51sCDoZvFLT3etE-f5pSrdXtOLOMrZ5WaUHJteTDKtj8fRiV7NV&_nc_ohc=cTAOwWHJ69YQ7kNvwH6qPf-&_nc_oc=AdlCHYQZ9tM5wo8d6OsS2cVQdiobHnq1ktOCpIYDqfCJh9XsZH3DlpRZwwbOjPR5-YE&_nc_zt=23&_nc_ht=scontent.fcrk1-5.fna&_nc_gid=J1lQ33rKIc-aePW2_3gFPg&oh=00_AfsU47Ikl_mOTFUOdNPjusojzkBKbpLhuAhUyciOW3RMRg&oe=69948806" },
+            { id: 5, name: "Gurgurya Snack", city: "Malolos", price: 150, sold: "450", rating: 4.6, img: "https://i.ytimg.com/vi_webp/7ZSpsS-9aXw/maxresdefault.webp" },
+            { id: 6, name: "Pinaso Dessert", city: "Malolos", price: 120, sold: "300", rating: 4.5, img: "https://i0.wp.com/www.angsarap.net/wp-content/uploads/2018/12/Pinaso-Wide.jpg" },
+            { id: 7, name: "Suman Bulagta", city: "Malolos", price: 100, sold: "600", rating: 4.7, img: "https://farm4.staticflickr.com/3698/11305363903_78cb5c2a5e_z.jpg" },
+            { id: 8, name: "Biscocho de Malolos", city: "Malolos", price: 160, sold: "900", rating: 4.8, img: "https://biscochohaus.com/wp-content/uploads/2019/12/DSCF6654.jpg" },
+
+            // Meycauayan
+            { id: 9, name: "18k Saudi Gold Ring", city: "Meycauayan", price: 5000, sold: "450", rating: 5.0, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOhbxXpBMe81LfXyorAoY6jxp7mG2-SLr85A&s" },
+            { id: 10, name: "Silver Necklace 925", city: "Meycauayan", price: 1200, sold: "850", rating: 4.9, img: "https://images-cdn.ubuy.com.sa/669ed271b779a6009f1563d4-amberta-925-sterling-silver-necklace-for.jpg" },
+            { id: 11, name: "Handcrafted Leather Shoes", city: "Meycauayan", price: 2500, sold: "320", rating: 4.8, img: "https://cdn.shopify.com/s/files/1/0043/0571/5272/files/Brogues.jpg?v=1628844654" },
+            { id: 12, name: "Genuine Leather Bag", city: "Meycauayan", price: 3000, sold: "150", rating: 4.7, img: "https://cdn.shopify.com/s/files/1/0704/0927/files/original_leather-laptop-backpack-satchel_large.jpg?12034607311846709805" },
+            { id: 13, name: "Gold Hoop Earrings", city: "Meycauayan", price: 3500, sold: "600", rating: 4.9, img: "https://www.charleskeith.com/on/demandware.static/-/Sites-ck-products/default/dwc8df4615/images/hi-res/2020-L2-CK5-42120225-C9-1.jpg" },
+            { id: 14, name: "Meycauayan Putong Pulo", city: "Meycauayan", price: 100, sold: "1.2k", rating: 4.8, img: "https://where2eatweb.wordpress.com/wp-content/uploads/2017/07/img_8830.jpg" },
+            { id: 15, name: "Special Chicharon Meycauayan", city: "Meycauayan", price: 200, sold: "2.1k", rating: 4.7, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa_OofutDsa81cveH8Xs0MJaQpqav0AaQbCA&s" },
+            { id: 16, name: "Carabao Milk Pastillas", city: "Meycauayan", price: 180, sold: "950", rating: 4.9, img: "https://img.lazcdn.com/g/ff/kf/Sf85a745f1b7c4791b3b5cda2f9341763W.jpg_720x720q80.jpg" },
+
+            // San Jose del Monte
+            { id: 17, name: "SJDM Pineapple", city: "San Jose del Monte", price: 80, sold: "3.2k", rating: 4.8, img: "https://landofthelotus.nz/__static/f8bf6c426785cdb40854249e38700d2e/20210723_072623.jpg" },
+            { id: 18, name: "Pineapple Jam", city: "San Jose del Monte", price: 150, sold: "1.1k", rating: 4.7, img: "https://www.theflouredtable.com/wp-content/uploads/2022/03/Pineapple-Jam-FP-1.jpg" },
+            { id: 19, name: "Suman sa Lihiya", city: "San Jose del Monte", price: 120, sold: "800", rating: 4.8, img: "https://www.recipesbynora.com/wp-content/uploads/2023/12/Suman-sa-Lihiya-Recipe-featured-image-1.jpg" },
+            { id: 20, name: "Kakanin Bilao", city: "San Jose del Monte", price: 450, sold: "500", rating: 4.9, img: "https://i.pinimg.com/736x/69/88/7f/69887f2b04607c6b0e137e13d6fce446.jpg" },
+            { id: 21, name: "Ube Halaya Jar", city: "San Jose del Monte", price: 200, sold: "1.5k", rating: 4.9, img: "https://images.yummy.ph/yummy/uploads/2019/03/goodshepherdubehalayarecipe-small-1.jpg" },
+            { id: 22, name: "SJDM Cassava Cake", city: "San Jose del Monte", price: 180, sold: "900", rating: 4.7, img: "https://i0.wp.com/www.angsarap.net/wp-content/uploads/2020/04/cassava-cake-moms-version.jpg?fit=240%2C180&ssl=1" },
+            { id: 23, name: "Fresh Farm Veggies Pack", city: "San Jose del Monte", price: 250, sold: "600", rating: 4.6, img: "https://www.goodfoodcommunity.com/cdn/shop/products/viber_image_2021-05-05_17-54-04_750x-1copy.png?v=1666199632&width=1445" },
+            { id: 24, name: "SJDM Buko Pie", city: "San Jose del Monte", price: 220, sold: "1.2k", rating: 4.8, img: "https://scontent.fcrk1-5.fna.fbcdn.net/v/t39.30808-6/622126688_122163933956876825_7811764640957950054_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGN8eLjR1mstxilGEZbN3T6bEHqYt-4jt5sQepi37iO3g-7Q1HaIZKBu-EdKWIGXP7fHc0Zx_0tf8DZMBTy9L22&_nc_ohc=KwrLcL1ThHIQ7kNvwFYBDBL&_nc_oc=AdkuLGJSm1phqTk_YS3GNwBfEOyVhRCc8qva60ZkYDrkz30e5NkVk4XHG0W15jlklYc&_nc_zt=23&_nc_ht=scontent.fcrk1-5.fna&_nc_gid=4k3QQYejq1vqLoY7dEsigA&oh=00_AfsHzEm7wJvBJQbvOqXQKZQfK6nWn6kPvxqE5RxhTMFhcQ&oe=69949D96" },
+
+            // Baliwag
+            { id: 25, name: "Authentic Buntal Hat", city: "Baliwag", price: 850, sold: "120", rating: 4.9, img: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Buntaljfccc.JPG" },
+            { id: 26, name: "Buntal Handbag", city: "Baliwag", price: 1500, sold: "80", rating: 4.8, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUMrQ3TeR0UtOvXBo9PbWZQx_6bFFOBgmC4A&s" },
+            { id: 27, name: "Buntal Wallet", city: "Baliwag", price: 450, sold: "200", rating: 4.7, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQdyABtvJPZqFyAnNmqcfZ4YCMXFre5CW3JQ&s" },
+            { id: 28, name: "Baliwag Lechon (1kg)", city: "Baliwag", price: 900, sold: "3.5k", rating: 5.0, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNZeaQ_EP4OF7d3oUip8D9ALOagRYgcWiKfA&s" },
+            { id: 29, name: "Pancit Baliwag Bilao", city: "Baliwag", price: 500, sold: "2.8k", rating: 4.9, img: "https://cdn.ordermo.ph/photos/resto/h7NYfGeA/menu/Tii4Euev-TADCQhcZ.jpg?v=1618756482257" },
+            { id: 30, name: "Chicharon Baliwag", city: "Baliwag", price: 200, sold: "1.9k", rating: 4.8, img: "https://scontent.fcrk1-4.fna.fbcdn.net/v/t1.6435-9/61548160_2324941760895696_5537395674242351104_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeG5AQuR-GNpH3ZTn210XvOIvKkWpHTd_Hm8qRakdN38eRgFCJEll1Ljpl2bhnQ8o97hXvC59frNQl99xWroV9WV&_nc_ohc=nKzt9hNQ6_oQ7kNvwGuUGqF&_nc_oc=Adlvuv-6577_BAU53duFYyJXbwilgjRE0rTkX-rJqedvR6o9c2kDOFSYMObtAhOoS0k&_nc_zt=23&_nc_ht=scontent.fcrk1-4.fna&_nc_gid=f7MsmYkUAwmUoVwnyHnLWQ&oh=00_Afs57pK60iGycMI3nYhgu8ROUV_sh6Wn59W-_2b0XyfCXw&oe=69B6076A" },
+            { id: 31, name: "Putong Puti", city: "Baliwag", price: 100, sold: "850", rating: 4.6, img: "https://www.recipesbynora.com/wp-content/uploads/2024/02/Putong-Bigas-Recipe-featured-image.jpg" },
+            { id: 32, name: "Puto Bumbong", city: "Baliwag", price: 120, sold: "1.1k", rating: 4.7, img: "https://i0.wp.com/www.angsarap.net/wp-content/uploads/2017/12/Puto-Bumbong-Wide.jpg" },
+
+            // ----- MUNICIPALITIES (5 Items each x 20 Municipalities = 100 Items) -----
+            // Angat
+            { id: 33, name: "Angat Iron Bolo", city: "Angat", price: 500, sold: "300", rating: 4.8, img: "https://www.knivesillustrated.com/wp-content/uploads/2022/10/KI_2212_BOLO_16_jac-759x500.jpg" },
+            { id: 34, name: "Cast Iron Kawali", city: "Angat", price: 800, sold: "450", rating: 4.9, img: "https://ph-live-01.slatic.net/p/3d6323c3083a798b29baea38e2caca3a.jpg" },
+            { id: 35, name: "Minukmok", city: "Angat", price: 150, sold: "200", rating: 4.7, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScceQ6KR4OPEz5jrcl8CxzFpOfmMXk4G158g&s" },
+            { id: 36, name: "Kalabasa Pancit", city: "Angat", price: 120, sold: "500", rating: 4.8, img: "https://i.ytimg.com/vi/ybrvgeclTWw/maxresdefault.jpg" },
+            { id: 37, name: "Angat Premium Rice (5kg)", city: "Angat", price: 250, sold: "1.5k", rating: 4.9, img: "https://alinggemma.com/cdn/shop/files/276.png?v=1754530208&width=1445" },
+
+            // Balagtas
+            { id: 38, name: "Smoked Bangus (Tinapa)", city: "Balagtas", price: 180, sold: "2.2k", rating: 4.8, img: "https://thekitcheninvader.wordpress.com/wp-content/uploads/2012/11/nanays-tinapang-bangus.jpg" },
+            { id: 39, name: "Tinapang Galunggong", city: "Balagtas", price: 150, sold: "1.8k", rating: 4.7, img: "https://upload.wikimedia.org/wikipedia/commons/7/76/Tinapa.jpg" },
+            { id: 40, name: "Daing na Bangus", city: "Balagtas", price: 200, sold: "1.9k", rating: 4.9, img: "https://images.yummy.ph/yummy/uploads/2016/04/daing-na-bangus640-2.jpg" },
+            { id: 41, name: "Bagoong Alamang", city: "Balagtas", price: 120, sold: "1.1k", rating: 4.8, img: "https://www.jozmahal.com/wp-content/uploads/2022/09/kare-kare-bagoong-500x500.jpg" },
+            { id: 42, name: "Balagtas Puto", city: "Balagtas", price: 80, sold: "600", rating: 4.6, img: "https://www.iankewks.com/wp-content/uploads/2023/08/img_6516-500x375.jpg" },
+
+            // Bocaue
+            { id: 43, name: "Dragon Fireworks (Aerial)", city: "Bocaue", price: 1500, sold: "3.5k", rating: 4.8, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLU9-8OnDKNHdrIkfzYCA2_Dni3k9Ax7s8nQ&s" },
+            { id: 44, name: "Bocaue Sparklers (10s)", city: "Bocaue", price: 50, sold: "8.9k", rating: 4.9, img: "https://od2-workbench-api.abs-cbn.com/api/upload-raw/20241030071032/2eafcda25fba042ab35fde757cd7f2380a208e88f5523baa3a546c93a0e25488.jpg" },
+            { id: 45, name: "Fountain Fireworks", city: "Bocaue", price: 300, sold: "4.2k", rating: 4.7, img: "https://www.redapplefireworks.com/cdn/shop/files/R-9529-Effects.gif?v=1728421670&width=700" },
+            { id: 46, name: "Bocaue Kwitis", city: "Bocaue", price: 150, sold: "5.5k", rating: 4.6, img: "https://static.wikia.nocookie.net/pyrosource/images/6/65/Download.jpg/revision/latest?cb=20220524082240" },
+            { id: 47, name: "Luces", city: "Bocaue", price: 80, sold: "6.1k", rating: 4.8, img: "https://thumbs.dreamstime.com/b/fondo-de-luces-en-la-noche-desenfocadas-boke-ai-created-content-design-background-instagram-facebook-wall-painting-wallpaper-325056776.jpg" },
+
+            // Bulakan
+            { id: 48, name: "Seafood Mix Pack", city: "Bulakan", price: 350, sold: "800", rating: 4.7, img: "https://www.fishtaseafood.com/cdn/shop/files/Seafood_Mix_500g_800x.jpg?v=1722906608" },
+            { id: 49, name: "Garlic Peanuts", city: "Bulakan", price: 100, sold: "1.5k", rating: 4.8, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwxtXoRmVmxuSiOBAQmROILKu9wNXx-35SOQ&s" },
+            { id: 50, name: "Bulakan Tuyo", city: "Bulakan", price: 120, sold: "2.1k", rating: 4.9, img: "https://lh3.googleusercontent.com/_rBrnSm1Xl08/TZ4_jNR4KYI/AAAAAAAAI-8/0eNn3-A_J1g/s800/tuyo.jpg" },
+            { id: 51, name: "Bulakan Alamang", city: "Bulakan", price: 140, sold: "950", rating: 4.7, img: "https://mamabings.com/cdn/shop/files/BagoongAlamangPlain.png?v=1746543655" },
+            { id: 52, name: "Bulakan Puto", city: "Bulakan", price: 90, sold: "700", rating: 4.6, img: "https://scontent.fcrk1-4.fna.fbcdn.net/v/t1.6435-9/41443922_554091198342990_8626559324321218560_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGPnze_TXJotT9zXU7f37YlCEwRW7FiOyoITBFbsWI7KtbWOjqEBSoLOMr-_vfXYfr0B1bODC2rcV7np6ZWGO0L&_nc_ohc=ZV23-BUOzVUQ7kNvwHsWMZ3&_nc_oc=Adm9xc-qbJz-Pq6mFcwILmv1rLvnaEgRMMezmWPqdrWqXO2ll3thcuzKGFdiGMdwopQ&_nc_zt=23&_nc_ht=scontent.fcrk1-4.fna&_nc_gid=T8ZIJR0zVoU6OYqko7D4iQ&oh=00_Afv7kozRyVIrM8_7-LilyUXVSf150l3X6WoO-SohNXbTeA&oe=69B6410E" },
+
+            // Bustos
+            { id: 53, name: "Minasa Cookies Box", city: "Bustos", price: 120, sold: "900", rating: 4.6, img: "https://static.wixstatic.com/media/29d079_55d7515020d4429586f437c65f235007~mv2.jpg/v1/fill/w_480,h_534,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/29d079_55d7515020d4429586f437c65f235007~mv2.jpg" },
+            { id: 54, name: "Bustos Barquillos", city: "Bustos", price: 100, sold: "600", rating: 4.8, img: "https://preview.redd.it/super-size-barquillos-v0-1ha6llfn86pd1.jpg?width=1080&crop=smart&auto=webp&s=d01fb06f137f80ddd74aaa1c9530552af5d975a8" },
+            { id: 55, name: "Bustos Biskotso", city: "Bustos", price: 110, sold: "500", rating: 4.7, img: "https://shopsuki.ph/cdn/shop/files/110071238_800x.jpg?v=1754529479" },
+            { id: 56, name: "Salted Eggs (1 Tray)", city: "Bustos", price: 250, sold: "1.2k", rating: 4.9, img: "https://bataanbestsellers.ph/cdn/shop/products/IMG_20210417_173237_393_1024x1024@2x.jpg?v=1619488238" },
+            { id: 57, name: "Bustos Chicharon", city: "Bustos", price: 180, sold: "850", rating: 4.8, img: "https://scontent.fcrk1-1.fna.fbcdn.net/v/t39.30808-6/475833433_1152680279552888_661776068569427890_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEfe-4wfsYVY3XzuDA_37fSgEdoIUbzdi-AR2ghRvN2L542MMZ2I5Qmt7uvV7dJRHeYeGo91FGc61vdIOfwof2F&_nc_ohc=aYW17mETKzcQ7kNvwEw2crc&_nc_oc=Admkgur2JDrT1_72CZ_Ybbjj9_ia60X03mqI9yBVR0z_ADw5FaHR907hdTYgGzZwjaI&_nc_zt=23&_nc_ht=scontent.fcrk1-1.fna&_nc_gid=4mR4T_Xp9bzWJvR5ZOoGgQ&oh=00_AftTJEiaeRUVEK88mJp_9Zo6kce_acg88oybfQIFUDgnWw&oe=69947A2C" },
+
+            // Calumpit
+            { id: 58, name: "Garlic Longganisa (Doz)", city: "Calumpit", price: 300, sold: "3.3k", rating: 4.7, img: "https://pindotlang.com/cdn/shop/files/351431241_570528078598324_369098247651235723_n_1.jpg?v=1685871133" },
+            { id: 59, name: "Recado Longganisa", city: "Calumpit", price: 320, sold: "2.1k", rating: 4.8, img: "https://ever.ph/cdn/shop/files/100000067602-Purefoods-Ready-to-Eat-Pork-Recado-Longganisa-250g-230809_a3c1972e-98e9-463f-9de0-361082866205.jpg?v=1767157462" },
+            { id: 60, name: "Calumpit Batutay", city: "Calumpit", price: 350, sold: "1.5k", rating: 4.9, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDOto5qfWd4MdvwdMBDJGTOijm1cMeqmJX3w&s" },
+            { id: 61, name: "Calumpit Vinegar", city: "Calumpit", price: 90, sold: "1.8k", rating: 4.7, img: "https://rootscollective.ph/cdn/shop/files/2_Suka_Timplado_1024x1024.webp?v=1710843309" },
+            { id: 62, name: "Calumpit Tinapa", city: "Calumpit", price: 160, sold: "900", rating: 4.6, img: "https://upload.wikimedia.org/wikipedia/commons/d/d6/Calbayog_Tinapa.jpg" },
+
+            // DRT
+            { id: 63, name: "DRT Wild Honey", city: "DRT", price: 350, sold: "400", rating: 4.9, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUQtIZ1yc9DBFGqhFy4pmr-LH-aK33ulLmXQ&s" },
+            { id: 64, name: "Fresh Bamboo Shoots", city: "DRT", price: 120, sold: "250", rating: 4.6, img: "https://i.guim.co.uk/img/media/1147700ff6ff7ad80c2ae002ecd1695bf9d3eb0f/0_187_1208_725/master/1208.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=0325375839d0642b5454b4259117d2de" },
+            { id: 65, name: "DRT Coffee Beans", city: "DRT", price: 400, sold: "600", rating: 4.8, img: "https://preview.redd.it/til-bulacan-has-its-own-coffee-variety-the-talbak-coffee-of-v0-qd04rcr5a3sf1.jpg?width=640&crop=smart&auto=webp&s=237d162b2f7efbc2cd3bd6050af1e4e61508b5c3" },
+            { id: 66, name: "Wild Orchids", city: "DRT", price: 250, sold: "150", rating: 4.7, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTiPBKkizZvD162APmTO-8DQN3fzukrfAQFA&s" },
+            { id: 67, name: "Cacao Tablea", city: "DRT", price: 180, sold: "500", rating: 4.9, img: "https://damecacao.com/wp-content/uploads/2024/04/sikwate-recipe-a.jpg" },
+
+            // Guiguinto
+            { id: 68, name: "Ornamental Plant", city: "Guiguinto", price: 150, sold: "800", rating: 4.7, img: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Petunie.jpg" },
+            { id: 69, name: "Guiguinto Orchids", city: "Guiguinto", price: 300, sold: "450", rating: 4.8, img: "https://i.redd.it/guiguinto-malolos-where-to-buy-this-kind-of-orchid-kaya-v0-qm231sfmg7eg1.png?width=464&format=png&auto=webp&s=1b288ed4b149e4c6d0dd5a08d051bed79a0a235e" },
+            { id: 70, name: "Bougainvillea Pot", city: "Guiguinto", price: 200, sold: "600", rating: 4.6, img: "https://media.istockphoto.com/id/536407093/photo/bougainvillea.jpg?s=612x612&w=0&k=20&c=AjxtT68gV-2H-iZu2tRbKj1hlKCmYt6Nh9pTFZ0XhPY=" },
+            { id: 71, name: "Premium Garden Soil", city: "Guiguinto", price: 80, sold: "1.2k", rating: 4.9, img: "https://soilutions.net/cdn/shop/files/PGS_product_image3.png?v=1737064727l" },
+            { id: 72, name: "Clay Pots Set", city: "Guiguinto", price: 250, sold: "500", rating: 4.8, img: "https://assets.epicurious.com/photos/5d5ae124087a8600091feef7/16:9/w_2560%2Cc_limit/ClayCookware_HERO_081419_306.jpg" },
+
+            // Hagonoy
+            { id: 73, name: "Singkaban Bamboo Art", city: "Hagonoy", price: 1200, sold: "50", rating: 5.0, img: "https://weblinks.nationalmuseum.gov.ph/wp-content/uploads/2024/02/03110045/Arts-Month-Singkaban_February-1.png" },
+            { id: 74, name: "Hagonoy Oysters (1kg)", city: "Hagonoy", price: 200, sold: "1.8k", rating: 4.8, img: "https://seafoodmarket.com.sg/cdn/shop/files/Hyogo_Akashi_Oyster.webp?v=1742192572" },
+            { id: 75, name: "Fresh Alimango", city: "Hagonoy", price: 850, sold: "900", rating: 4.9, img: "https://fisherscart.com/cdn/shop/files/107DCA5B-7696-4089-8C47-BAC61671E7B1.jpg?v=1713770221" },
+            { id: 76, name: "Tiger Prawns (1kg)", city: "Hagonoy", price: 950, sold: "750", rating: 4.8, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT33J8uwhFp_MwEJz3t-QJuwfeMJxpF0EpcA&s" },
+            { id: 77, name: "Smoked Bangus", city: "Hagonoy", price: 180, sold: "1.1k", rating: 4.7, img: "https://fishnchix.ph/cdn/shop/articles/20210928122238-tinapang-bangus.jpg?v=1635032522" },
+
+            // Marilao
+            { id: 78, name: "Pancit Palabok Bilao", city: "Marilao", price: 450, sold: "1.2k", rating: 4.8, img: "https://images.deliveryhero.io/image/fd-ph/Products/19950106.jpg?width=%s" },
+            { id: 79, name: "Marilao Suman", city: "Marilao", price: 100, sold: "800", rating: 4.7, img: "https://i.redd.it/z5j2ahy9swof1.jpeg" },
+            { id: 80, name: "Marilao Puto", city: "Marilao", price: 90, sold: "950", rating: 4.6, img: "https://pbs.twimg.com/media/DwxuIWvUcAAgdG9.jpg" },
+            { id: 81, name: "Special Bibingka", city: "Marilao", price: 150, sold: "1.5k", rating: 4.9, img: "https://i.redd.it/lu3l5932sj041.jpg" },
+            { id: 82, name: "Sapin-Sapin", city: "Marilao", price: 120, sold: "700", rating: 4.8, img: "https://preview.redd.it/puto-or-sapin-sapin-v0-qifx0awnj45f1.jpg?width=600&format=pjpg&auto=webp&s=55712541929828ed94089045716230528c1eb49f" },
+
+            // Norzagaray
+            { id: 83, name: "River Stones Pack", city: "Norzagaray", price: 150, sold: "300", rating: 4.5, img: "https://i.redd.it/n2xz1mt70qo81.jpg" },
+            { id: 84, name: "Roasted Cashew Nuts", city: "Norzagaray", price: 350, sold: "850", rating: 4.9, img: "https://www.chewoutloud.com/wp-content/uploads/2025/09/roasted-cashews-square-hero-1.jpg" },
+            { id: 85, name: "Fresh Tilapia", city: "Norzagaray", price: 180, sold: "1.2k", rating: 4.7, img: "https://i.redd.it/fried-tilapia-v0-a9fvem8axdtd1.jpg?width=3024&format=pjpg&auto=webp&s=3b2b5553320c9ab335619856b220416655d84013" },
+            { id: 86, name: "Wild Honey", city: "Norzagaray", price: 400, sold: "500", rating: 4.8, img: "https://i.redd.it/u2rguycs3xl91.jpg" },
+            { id: 87, name: "Norzagaray Suman", city: "Norzagaray", price: 100, sold: "600", rating: 4.6, img: "https://i.redd.it/suman-sa-lihiya-with-latik-sauce-v0-53lwjpziwa4c1.jpg?width=3072&format=pjpg&auto=webp&s=e48d733edd2a05800c50785a79117de96837359f" },
+
+            // Obando
+            { id: 88, name: "Obando Fresh Crabs", city: "Obando", price: 800, sold: "1.1k", rating: 4.9, img: "https://scontent.fcrk1-4.fna.fbcdn.net/v/t39.30808-6/525458087_122131588484880722_566422277575514267_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeF7NtAU-ZNVQr3eOEg-4VTECbOgRKBRD-kJs6BEoFEP6TkVQWSzBbuvwD9UdDVgJgUdOOChYxRJVHDEPs8oM0gy&_nc_ohc=jZtOyzDMPOMQ7kNvwEl0jHX&_nc_oc=AdmT5Vd9TJ-oU88_AfCNIQsMrhFwKhREjHjCMztCxB9eEjiMjc5u8kn7k1pb3OevwYg&_nc_zt=23&_nc_ht=scontent.fcrk1-4.fna&_nc_gid=sHRA92iW71Ip_6SnYzzr1g&oh=00_AftPkdQnXMjce7lAa2jLJLD1NZ8wJEnPdVxZhV1biWaLUQ&oe=699474DA" },
+            { id: 89, name: "Shrimp Paste (Bagoong)", city: "Obando", price: 150, sold: "2.5k", rating: 4.8, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpJd1CE0ZH0YsgXi_XhHS9iNPX3ja5oe8rLA&s" },
+            { id: 90, name: "Salambaw Catch Mix", city: "Obando", price: 350, sold: "800", rating: 4.7, img: "https://www.bumblebee.com/wp-content/uploads/2020/06/BBS_Salmon_Salad_Sandwich_2_WEB_72dpi-e1607985932227.jpg" },
+            { id: 91, name: "Obando Salted Egg", city: "Obando", price: 250, sold: "1.2k", rating: 4.8, img: "https://i.redd.it/wmna6f9hkjqf1.jpeg" },
+            { id: 92, name: "Obando Tinapa", city: "Obando", price: 180, sold: "950", rating: 4.7, img: "https://preview.redd.it/t88p1k3ttcqe1.jpg?width=640&crop=smart&auto=webp&s=9a9dc105418a36c03089952eb4830a95fff73e80" },
+
+            // Pandi
+            { id: 93, name: "Handwoven Barong", city: "Pandi", price: 3500, sold: "800", rating: 4.9, img: "https://preview.redd.it/barong-tagalog-v0-cec9fujsi5ld1.jpeg?auto=webp&s=f1314e97ca247ad0b4246a9661ed058a021eddbf" },
+            { id: 94, name: "Pandi Filipiniana Saya", city: "Pandi", price: 4500, sold: "300", rating: 4.8, img: "https://scontent.fcrk1-1.fna.fbcdn.net/v/t39.30808-6/521365426_1328740832592758_2870454121351093256_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeG0_X1NeGt4J5kBVBHdZLyWe39sZYJ4E_57f2xlgngT_uc35_Rv9J9Ri-Gs1UnIgXe4tp0eF5g9604sJpV1BfF7&_nc_ohc=49VPBQChOWAQ7kNvwHfHtfd&_nc_oc=Adnd9RoXGH_L22hcAsitbnoxdANrn7K9E5RJSPykyEvOTGasy81wwxpoPjSF9M2hjDs&_nc_zt=23&_nc_ht=scontent.fcrk1-1.fna&_nc_gid=lSKUSgTlRO0l2P0v92EERw&oh=00_AfvKRZavMxr7lUcGAtnNCS29YAc5UN7mJdRttXORy1gCqw&oe=699497DF" },
+            { id: 95, name: "Embroidered Gown", city: "Pandi", price: 6000, sold: "150", rating: 4.9, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsqLMhW-rzVv6hjB_566qB76yYtdFQUDQVig&s" },
+            { id: 96, name: "Barong Fabric (Per Yard)", city: "Pandi", price: 500, sold: "1.2k", rating: 4.7, img: "https://i.redd.it/kpnxsdl1vk2e1.jpeg" },
+            { id: 97, name: "Embroidered Shawl", city: "Pandi", price: 850, sold: "450", rating: 4.8, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRi0szVIAl8MLKu97hm7WUSBdY1QLpEMgfgbQ&s" },
+
+            // Paombong
+            { id: 98, name: "Pure Sukang Paombong", city: "Paombong", price: 80, sold: "4.1k", rating: 4.8, img: "https://down-ph.img.susercontent.com/file/3d7db9dc579d87972ac836842d58bc76" },
+            { id: 99, name: "Spiced Vinegar", city: "Paombong", price: 100, sold: "3.2k", rating: 4.9, img: "https://preview.redd.it/get-on-the-spicy-vinegar-train-with-me-v0-hhkcybrzoj7d1.jpeg?auto=webp&s=78e59a176db9e099a1c590fd560acc2ff8b66e1e" },
+            { id: 100, name: "Fresh Nipa Sap", city: "Paombong", price: 150, sold: "800", rating: 4.7, img: "https://external-preview.redd.it/extracting-the-edible-flesh-from-a-nipa-palm-fruit-cluster-v0-ZWlyZG51cmE4czJjMdUCwQLvuL0PljtMeXSb220T3x_JW-ITna3pRJzYBGbw.png?format=pjpg&auto=webp&s=5f27ad21fac54837ed79ab34ba568a11f15111e1" },
+            { id: 101, name: "Paombong Bagoong", city: "Paombong", price: 120, sold: "1.5k", rating: 4.8, img: "https://preview.redd.it/mangga-at-bagoong-v0-2qvhni013gmb1.jpg?width=640&crop=smart&auto=webp&s=fbbbe6bb7740e96ed9003e88d1758d068a79ea5d" },
+            { id: 102, name: "Local Rock Salt", city: "Paombong", price: 50, sold: "2.1k", rating: 4.6, img: "https://filebroker-cdn.lazada.com.ph/kf/Sf46805506325412e899fa5d33c5b7c10J.jpg" },
+
+            // Plaridel
+            { id: 103, name: "Plaridel Rice Cakes", city: "Plaridel", price: 120, sold: "800", rating: 4.7, img: "https://i.redd.it/vdypmb692rm91.jpg" },
+            { id: 104, name: "Plaridel Sweet Corn", city: "Plaridel", price: 100, sold: "1.2k", rating: 4.8, img: "https://www.rotinrice.com/wp-content/uploads/2012/04/SweetCornPuddingB-1.jpg" },
+            { id: 105, name: "Beef Tapa", city: "Plaridel", price: 350, sold: "950", rating: 4.9, img: "https://i.redd.it/vx53gnsp5rjd1.jpeg" },
+            { id: 106, name: "Pork Tocino", city: "Plaridel", price: 280, sold: "1.1k", rating: 4.8, img: "https://preview.redd.it/homemade-pork-tocino-v0-knj9zo6rngae1.jpeg?auto=webp&s=720e614d7c2b228f261b5ae7ee9678146ea07060" },
+            { id: 107, name: "Plaridel Chicharon", city: "Plaridel", price: 180, sold: "700", rating: 4.6, img: "https://preview.redd.it/does-anyone-know-what-these-are-had-like-10-of-these-at-my-v0-f4n4thiqaiib1.jpg?width=640&crop=smart&auto=webp&s=5d215b3bec3209bb8cb5af4481fec673ee2a076b" },
+
+            // Pulilan
+            { id: 108, name: "Pulilan Carabao Milk", city: "Pulilan", price: 120, sold: "1.5k", rating: 4.9, img: "https://i.redd.it/xa0t5ctsirxf1.jpeg" },
+            { id: 109, name: "Kesong Puti", city: "Pulilan", price: 150, sold: "2.1k", rating: 4.8, img: "https://i.redd.it/u4ixqi94chjc1.jpeg" },
+            { id: 110, name: "Pulilan Pastillas", city: "Pulilan", price: 180, sold: "1.8k", rating: 4.7, img: "https://preview.redd.it/where-can-i-buy-these-pastillas-v0-3q3hcpq9u1pd1.jpg?width=1080&crop=smart&auto=webp&s=714c9214bc0b8a522884dc6a7048b68f1a1b43db" },
+            { id: 111, name: "Pulilan Espasol", city: "Pulilan", price: 100, sold: "900", rating: 4.6, img: "https://preview.redd.it/homemade-espasol-v0-cmlgtamihcyf1.jpg?width=640&crop=smart&auto=webp&s=9c24901553340cbf25958ea7d7ea35f7547cc71d" },
+            { id: 112, name: "Special Leche Flan", city: "Pulilan", price: 200, sold: "1.2k", rating: 4.9, img: "https://i.redd.it/k17ub10svew81.jpg" },
+
+            // San Ildefonso
+            { id: 113, name: "Fresh Vegetables Box", city: "San Ildefonso", price: 250, sold: "800", rating: 4.7, img: "https://preview.redd.it/byfaaufnag951.jpg?width=640&crop=smart&auto=webp&s=b9544882e26ffdc2df855b6436725c6d784f01d5" },
+            { id: 114, name: "Rattan Chair", city: "San Ildefonso", price: 1500, sold: "120", rating: 4.8, img: "https://i.redd.it/mgmi2f84nnp71.jpg" },
+            { id: 115, name: "Rattan Basket", city: "San Ildefonso", price: 450, sold: "300", rating: 4.9, img: "https://i.redd.it/wicker-basket-v0-q83trodc2t2c1.jpg?width=3024&format=pjpg&auto=webp&s=886f306f271b224e0cfb89742e6efc124235df6e" },
+            { id: 116, name: "Sweet Mangoes", city: "San Ildefonso", price: 200, sold: "1.5k", rating: 4.8, img: "https://preview.redd.it/this-variety-is-known-for-its-sweetness-and-thin-seeds-v0-e07r3ctfcsee1.jpg?width=1080&crop=smart&auto=webp&s=bbda60f2830a5be8a0f2b6c5df00794ebfbba98f" },
+            { id: 117, name: "Roasted Peanuts", city: "San Ildefonso", price: 100, sold: "950", rating: 4.6, img: "https://i.redd.it/kroickxr88n61.jpg" },
+
+            // San Miguel
+            { id: 118, name: "Special Pastillas de Leche", city: "San Miguel", price: 150, sold: "5.2k", rating: 4.9, img: "https://preview.redd.it/can-anybody-tell-me-the-secret-ingredient-of-this-v0-xmf3sigiemoa1.jpg?auto=webp&s=d1ecda496fcb35f2d89d45445327c78401abfbc8" },
+            { id: 119, name: "San Miguel Chicharon", city: "San Miguel", price: 220, sold: "3.1k", rating: 4.8, img: "https://preview.redd.it/miguelas-chicharon-v0-pa7kzu6azl0g1.jpeg?width=640&crop=smart&auto=webp&s=14e67adb90918ca5f9e2687964df839462799a77" },
+            { id: 120, name: "San Miguel Buko Pie", city: "San Miguel", price: 250, sold: "1.8k", rating: 4.7, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOEpOyDNj5K7NhkPS90G9W59GBdAI1ol2C6A&s" },
+            { id: 121, name: "San Miguel Kesong Puti", city: "San Miguel", price: 160, sold: "2.5k", rating: 4.9, img: "https://i.redd.it/ji557jivqx291.jpg" },
+            { id: 122, name: "Sweet Yema Box", city: "San Miguel", price: 120, sold: "1.9k", rating: 4.8, img: "https://preview.redd.it/yema-or-pastillas-v0-06texfcudb5f1.jpg?width=600&format=pjpg&auto=webp&s=746667942c16183ad0b14bf10ca9b408e6959875" },
+
+            // San Rafael
+            { id: 123, name: "San Rafael Balut", city: "San Rafael", price: 30, sold: "5.5k", rating: 4.7, img: "https://preview.redd.it/balut-anyone-v0-gu7yfuhsq9ue1.jpg?width=640&crop=smart&auto=webp&s=f7a9b7a63cdd55bbc21bf016b112d3b3864ead0f" },
+            { id: 124, name: "San Rafael Penoy", city: "San Rafael", price: 25, sold: "4.2k", rating: 4.6, img: "https://i.redd.it/balut-or-penoy-v0-46ea5ln48itd1.jpg?width=3072&format=pjpg&auto=webp&s=00493858388599a1ad46dffa7436ad8c2383bdae" },
+            { id: 125, name: "Salted Eggs", city: "San Rafael", price: 250, sold: "2.1k", rating: 4.8, img: "https://i.redd.it/homemade-salted-eggs-v0-3oxyd2eeibze1.jpg?width=3646&format=pjpg&auto=webp&s=2b1e7947273caf2cbc9b4e7f11259c4dbe341d09" },
+            { id: 126, name: "Fresh Tilapia Catch", city: "San Rafael", price: 180, sold: "1.5k", rating: 4.9, img: "https://i.redd.it/28rm1dw98rr01.jpg" },
+            { id: 127, name: "San Rafael Chicharon", city: "San Rafael", price: 190, sold: "900", rating: 4.7, img: "https://preview.redd.it/ordering-chicharron-v0-l4a5pwxpf7od1.jpeg?width=640&crop=smart&auto=webp&s=613ebba25a5ab2a6ae7735d93da238e41b213202" },
+
+            // Santa Maria
+            { id: 128, name: "Spicy Chicharon Baboy", city: "Santa Maria", price: 200, sold: "8.9k", rating: 4.7, img: "https://i.redd.it/jmiknupkxv4d1.jpeg" },
+            { id: 129, name: "Santa Maria Butcheron", city: "Santa Maria", price: 250, sold: "4.5k", rating: 4.9, img: "https://preview.redd.it/one-of-if-not-the-most-popular-chicharon-brand-of-santa-v0-3yty82vz7xqf1.jpeg?width=1080&crop=smart&auto=webp&s=6f56ac56f1e21bb4db446f004fa959375458d4a8" },
+            { id: 130, name: "Chicharon Laman", city: "Santa Maria", price: 220, sold: "3.2k", rating: 4.8, img: "https://preview.redd.it/home-made-chicharon-v0-nw0hemqpu8mc1.jpeg?auto=webp&s=ffdf857ea66591b67da33dbd23a8a17d3eecff56" },
+            { id: 131, name: "Fishcracker", city: "Santa Maria", price: 100, sold: "2.8k", rating: 4.6, img: "https://preview.redd.it/chosen-brand-fish-crackers-v0-ef9utsot5lae1.jpeg?auto=webp&s=f390352e323b295600fcf239f697a456a54a70e4" },
+            { id: 132, name: "Santa Maria Kropek", city: "Santa Maria", price: 80, sold: "5.1k", rating: 4.7, img: "https://preview.redd.it/kropek-but-make-it-maarte-v0-bxpvmslulmtc1.jpeg?auto=webp&s=bd259d4620a7a460416710dbbe2ba1d6e737cf4e" }
+        ];
+
+        // ================= TRANSLATIONS =================
+        const translations = {
+            en: {
+                download_app: "Download App", seller_centre: "Seller Centre", theme: "Theme", login: "Login", search_placeholder: "Search for delicacies, jewelry...",
+                hero_title: "EXPERIENCE BULACAN", hero_desc: "From the sweetness of Pastillas to the brilliance of Fireworks. Shop authentic heritage products.", start_shopping: "Start Shopping",
+                locations: "Locations", flash_sale: "Flash Sale", flash_desc: "Up to 70% off on Delicacies", free_shipping: "Free Shipping", shipping_desc: "On orders above ₱500",
+                daily_discover: "Daily Discover", view_all: "View All", chat_help: "Need assistance? Chat me!", my_cart: "My Cart", my_wishlist: "My Wishlist", total_payment: "Total Payment", checkout: "Checkout",
+                confirm_order: "Confirm Order", pay_method: "Payment Method", shipping_address: "Shipping Address", place_order: "Place Order Now",
+                
+                see_more: "See More",
+                sold_text: "Sold",
+                pm_free_ship: "Free Shipping",
+                pm_in_stock: "In Stock",
+                pm_product_desc: "Product Description",
+                pm_add_cart: "Add to Cart",
+                
+                browse_more: "Want to browse more? Click here!!",
+
+                // Dynamic Long Description Template
+                product_desc_template: "Discover the authentic taste and fine craftsmanship of <strong>{name}</strong>, proudly sourced from the heritage-rich municipality of <strong>{city}</strong>. This premium item serves as a beautiful testament to the rich culture and vibrant traditions of Bulacan. Carefully made with the highest quality standards, it is perfect for gifting to your loved ones or simply for your own personal enjoyment. By choosing this product, you are supporting local artisans and keeping the Bulakeño heritage alive. Experience the best local quality delivered safely and directly to your doorstep. We guarantee your satisfaction with every purchase!"
+            },
+            fil: {
+                download_app: "I-download ang App", seller_centre: "Sentro ng Tindero", theme: "Tema", login: "Mag-login", search_placeholder: "Maghanap ng pagkain, alahas...",
+                hero_title: "DANASIN ANG BULACAN", hero_desc: "Mula sa tamis ng Pastillas hanggang sa ningning ng Paputok. Bili na ng produktong Bulakenyo.", start_shopping: "Magsimulang Mamili",
+                locations: "Mga Lokasyon", flash_sale: "Flash Sale", flash_desc: "Hanggang 70% off sa Pagkain", free_shipping: "Libreng Padala", shipping_desc: "Sa order na higit ₱500",
+                daily_discover: "Pang-araw-araw na Tuklas", view_all: "Tingnan Lahat", chat_help: "Kailangan ng tulong? Chat mo ako!", my_cart: "Aking Kart", my_wishlist: "Aking Wishlist", total_payment: "Kabuuang Bayad", checkout: "Checkout",
+                confirm_order: "Kumpirmahin ang Order", pay_method: "Paraan ng Pagbabayad", shipping_address: "Address ng Padadalhan", place_order: "Umorder Ngayon",
+                
+                see_more: "Tingnan Pa",
+                sold_text: "Nabenta",
+                pm_free_ship: "Libreng Padala",
+                pm_in_stock: "Available",
+                pm_product_desc: "Paglalarawan ng Produkto",
+                pm_add_cart: "Ilagay sa Kart",
+                
+                browse_more: "Gusto mo bang tumingin pa? Pindutin ito!!",
+
+                product_desc_template: "Tuklasin ang tunay na lasa at husay ng <strong>{name}</strong>, ipinagmamalaking nagmula sa makasaysayang bayan ng <strong>{city}</strong>. Ang premium na produktong ito ay nagsisilbing magandang patunay sa mayamang kultura at tradisyon ng Bulacan. Maingat itong ginawa gamit ang pinakamataas na kalidad, kaya perpekto itong ipang-regalo sa iyong mga mahal sa buhay o para sa iyong sariling kasiyahan. Sa pagpili nito, tinutulungan mo ang mga lokal na manggagawa at pinapanatiling buhay ang pamanang Bulakenyo. Damhin ang pinakamagandang kalidad na ihahatid diretso sa iyong pintuan. Garantisadong masisiyahan ka sa bawat pagbili!"
+            },
+            jp: {
+                download_app: "アプリをダウンロード", seller_centre: "セラーセンター", theme: "テーマ", login: "ログイン", search_placeholder: "珍味やジュエリーを検索...",
+                hero_title: "ブラカンを体験", hero_desc: "パスティリヤスの甘さから花火の輝きまで。本物の伝統製品を購入しましょう。", start_shopping: "買い物を始める",
+                locations: "場所", flash_sale: "フラッシュセール", flash_desc: "珍味が最大70%オフ", free_shipping: "送料無料", shipping_desc: "500ペソ以上の注文で",
+                daily_discover: "毎日の発見", view_all: "すべて見る", chat_help: "手助けが必要ですか？チャットしてください！", my_cart: "マイカート", my_wishlist: "ほしい物リスト", total_payment: "支払い総額", checkout: "チェックアウト",
+                confirm_order: "注文の確認", pay_method: "支払方法", shipping_address: "配送先住所", place_order: "今すぐ注文",
+                
+                see_more: "もっと見る",
+                sold_text: "販売済み",
+                pm_free_ship: "送料無料",
+                pm_in_stock: "在庫あり",
+                pm_product_desc: "商品説明",
+                pm_add_cart: "カートに追加",
+                
+                browse_more: "もっと見たいですか？ここをクリック!!",
+
+                product_desc_template: "歴史豊かな<strong>{city}</strong>から誇りを持って調達された<strong>{name}</strong>の本格的な味と職人技を発見してください。このプレミアムアイテムは、ブラカンの豊かな文化と活気ある伝統の美しい証です。最高品質の基準で慎重に作られており、愛する人への贈り物や個人的な楽しみに最適です。この製品を選ぶことで、地元の職人を支援し、ブラカンの遺産を生き残らせることができます。ご自宅に直接安全に届けられる最高の地元品質を体験してください。すべての購入での満足を保証します！"
+            },
+            zh: {
+                download_app: "下载应用", seller_centre: "卖家中心", theme: "主题", login: "登录", search_placeholder: "搜索美食，珠宝...",
+                hero_title: "体验布拉干", hero_desc: "从Pastillas的甜味到烟花的辉煌。购买正宗的传统产品。", start_shopping: "开始购物",
+                locations: "地点", flash_sale: "限时特卖", flash_desc: "美食高达70%折扣", free_shipping: "免运费", shipping_desc: "订单满₱500",
+                daily_discover: "每日发现", view_all: "查看全部", chat_help: "需要帮助吗？跟我聊天！", my_cart: "我的购物车", my_wishlist: "我的愿望清单", total_payment: "总付款", checkout: "结账",
+                confirm_order: "确认订单", pay_method: "付款方式", shipping_address: "送货地址", place_order: "立即下单",
+                
+                see_more: "查看更多",
+                sold_text: "已售",
+                pm_free_ship: "免运费",
+                pm_in_stock: "有现货",
+                pm_product_desc: "产品描述",
+                pm_add_cart: "加入购物车",
+                
+                browse_more: "想浏览更多？点击这里!!",
+
+                product_desc_template: "探索来自历史名镇 <strong>{city}</strong> 的 <strong>{name}</strong> 的纯正风味和精湛工艺。这款高级产品完美证明了布拉干丰富的文化和充满活力的传统。采用最高质量标准精心制作，是送给亲人或个人享受的完美之选。选择此产品，您就是在支持当地工匠并保持布拉干的遗产活力。体验安全直接送到您家门口的最佳本地品质。我们保证让您对每次购买都感到满意！"
+            },
+            ru: {
+                download_app: "Скачать приложение", seller_centre: "Центр продавца", theme: "Тема", login: "Вход", search_placeholder: "Поиск деликатесов, украшений...",
+                hero_title: "ПОЧУВСТВУЙТЕ БУЛАКАН", hero_desc: "От сладости пастилы до блеска фейерверков. Покупайте подлинные традиционные товары.", start_shopping: "Начать покупки",
+                locations: "Местоположения", flash_sale: "Распродажа", flash_desc: "Скидка до 70% на деликатесы", free_shipping: "Бесплатная доставка", shipping_desc: "При заказе от ₱500",
+                daily_discover: "Ежедневные открытия", view_all: "Посмотреть все", chat_help: "Нужна помощь? Напишите мне!", my_cart: "Корзина", my_wishlist: "Избранное", total_payment: "Итого к оплате", checkout: "Оформить заказ",
+                confirm_order: "Подтвердить заказ", pay_method: "Способ оплаты", shipping_address: "Адрес доставки", place_order: "Заказать сейчас",
+                
+                see_more: "Подробнее",
+                sold_text: "Продано",
+                pm_free_ship: "Бесплатная доставка",
+                pm_in_stock: "В наличии",
+                pm_product_desc: "Описание товара",
+                pm_add_cart: "В корзину",
+                
+                browse_more: "Хотите посмотреть больше? Нажмите здесь!!",
+
+                product_desc_template: "Откройте для себя подлинный вкус и тонкое мастерство <strong>{name}</strong>, с гордостью поставляемого из богатого наследием муниципалитета <strong>{city}</strong>. Этот премиальный товар служит прекрасным свидетельством богатой культуры и ярких традиций Булакана. Тщательно изготовленный с соблюдением высочайших стандартов качества, он идеально подходит для подарка близким или просто для личного удовольствия. Выбирая этот продукт, вы поддерживаете местных ремесленников и сохраняете наследие булакеньо живым. Ощутите лучшее местное качество, доставленное безопасно и прямо к вашему порогу. Мы гарантируем ваше удовлетворение каждой покупкой!"
+            }
+        };
+
+        const exchangeRates = { PHP: 1, USD: 0.017, JPY: 2.58, EUR: 0.016, CNY: 0.13 };
+        const currencySymbols = { PHP: "₱", USD: "$", JPY: "¥", EUR: "€", CNY: "¥" };
+
+        let cart = [];
+        let wishlist = [];
+        let currentCurrency = 'PHP';
+        let currentPayment = 'gcash';
+        let loggedInUser = null;
+        let activeModalProductId = null; // Track open product modal for translation
+
+        // ================= INIT =================
+        window.onload = () => {
+            renderProducts(products, 'product-grid');
+            renderHomeProducts();
+            changeLanguage();
+        };
+
+        // ================= NAVIGATION =================
+        function scrollToShop() {
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('shop-view').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function navigateToHome() {
+            document.getElementById('shop-view').style.display = 'none';
+            document.getElementById('home-view').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function showDownloadAppMsg() {
+            showToast("The BulaCart App is coming soon to Play Store & App Store!", "info");
+        }
+
+        // ================= AUTHENTICATION =================
+        function openLogin() {
+            if (loggedInUser) return;
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+
+        function closeLogin() {
+            document.getElementById('login-modal').style.display = 'none';
+        }
+
+        function performLogin() {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+
+            if(!email || !pass) {
+                showToast("Please fill in all fields", "error");
+                return;
+            }
+
+            const btn = document.querySelector('#login-modal .checkout-btn');
+            const oldText = btn.innerText;
+            btn.innerText = "Verifying...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                let name = email.split('@')[0];
+                name = name.charAt(0).toUpperCase() + name.slice(1);
+                loggedInUser = name;
+
+                const loginBtn = document.getElementById('login-link-span');
+                loginBtn.innerHTML = `<i class="fas fa-user-check"></i> ${loggedInUser}`;
+                loginBtn.style.cursor = 'default';
+                loginBtn.onclick = null;
+
+                closeLogin();
+                showToast(`Welcome back, ${loggedInUser}!`, "success");
+                btn.innerText = oldText;
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        // ================= RENDER LOGIC =================
+        function renderProducts(list, containerId) {
+            const grid = document.getElementById(containerId);
+            grid.innerHTML = '';
+            
+            if(list.length === 0) {
+                 grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-light);">
+                        <i class="fas fa-box-open" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                        <p>No products found in this location/search yet.</p>
+                    </div>`;
+                 return;
+            }
+
+            // Fetch current translations for dynamic parts
+            const lang = document.getElementById('lang-select').value;
+            const t = translations[lang];
+
+            list.forEach(p => {
+                const convertedPrice = (p.price * exchangeRates[currentCurrency]).toFixed(2);
+                let badgeHTML = '';
+                if(p.rating >= 4.9) badgeHTML += `<div class="badge-sale">BEST SELLER</div>`;
+                else if(p.id % 2 === 0) badgeHTML += `<div class="badge-sale">SALE 20%</div>`;
+                
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <div class="product-img-wrap" onclick="openProductModal(${p.id})" style="cursor:pointer;">
+                            <img src="${p.img}" class="product-img" alt="${p.name}">
+                            ${badgeHTML}
+                            <div class="badge-shipping"><i class="fas fa-truck"></i> Free</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title" onclick="openProductModal(${p.id})" style="cursor:pointer;">${p.name}</div>
+                            
+                            <div class="product-meta">
+                                <span class="stars"><i class="fas fa-star"></i> ${p.rating}</span>
+                                <span class="sold-count">${p.sold} <span data-lang-key="sold_text">${t.sold_text}</span></span>
+                            </div>
+                            
+                            <div class="product-city"><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> ${p.city}</div>
+                            
+                            <div class="price-row">
+                                <span class="price">${currencySymbols[currentCurrency]}${convertedPrice}</span>
+                                <div class="btn-group-card">
+                                    <button class="btn-see-more" onclick="openProductModal(${p.id})" data-lang-key="see_more">${t.see_more}</button>
+                                    <button class="btn-add-cart" onclick="addToCart(${p.id})"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderHomeProducts() {
+            const shuffled = [...products].sort(() => 0.5 - Math.random());
+            const selected = shuffled.slice(0, 8); 
+            renderProducts(selected, 'home-grid');
+        }
+
+        // ================= PRODUCT MODAL LOGIC =================
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if(!product) return;
+
+            activeModalProductId = id;
+
+            // Update Image & Badges
+            document.getElementById('pm-img').src = product.img;
+            const badgeSale = document.getElementById('pm-badge-sale');
+            if(product.rating >= 4.9) { badgeSale.style.display = 'block'; badgeSale.innerText = "BEST SELLER"; }
+            else if(product.id % 2 === 0) { badgeSale.style.display = 'block'; badgeSale.innerText = "SALE 20%"; }
+            else { badgeSale.style.display = 'none'; }
+
+            // Update Text Details
+            document.getElementById('pm-title').innerText = product.name;
+            document.getElementById('pm-city').innerHTML = `<i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> ${product.city}`;
+            document.getElementById('pm-rating').innerText = product.rating;
+            
+            const lang = document.getElementById('lang-select').value;
+            const t = translations[lang];
+            document.getElementById('pm-sold').innerText = `${product.sold} ${t.sold_text}`;
+
+            const convertedPrice = (product.price * exchangeRates[currentCurrency]).toFixed(2);
+            document.getElementById('pm-price').innerText = `${currencySymbols[currentCurrency]}${convertedPrice}`;
+
+            // Set Dynamic Description
+            document.getElementById('pm-desc').innerHTML = getLocalizedDescription(product, t);
+
+            // Update Action Button
+            document.getElementById('pm-add-cart-btn').setAttribute('onclick', `addToCart(${product.id}); closeProductModal();`);
+
+            // Show Modal and LOCK SCROLL
+            document.getElementById('product-modal').style.display = 'flex';
+            document.body.classList.add('modal-open');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').style.display = 'none';
+            document.body.classList.remove('modal-open'); // UNLOCK SCROLL
+            activeModalProductId = null;
+        }
+
+        // Helper for the modal button to add to wishlist
+        function addToWishlistFromModal(btn) {
+            if(!activeModalProductId) return;
+            // Visual Animation
+            btn.classList.add('wish-active');
+            setTimeout(() => { btn.classList.remove('wish-active'); }, 800);
+            
+            // Logic
+            addToWishlist(activeModalProductId);
+        }
+
+        function getLocalizedDescription(product, translationsObj) {
+            let template = translationsObj.product_desc_template;
+            return template.replace('{name}', product.name).replace('{city}', product.city);
+        }
+
+        // ================= WISHLIST LOGIC =================
+        function toggleWishlist() {
+            const drawer = document.getElementById('wishlist-drawer');
+            const overlay = document.getElementById('overlay');
+            const isActive = drawer.classList.contains('active');
+            
+            closeAllDrawers(); // Ensure other drawers close
+            
+            // Toggle
+            if(!isActive) {
+                drawer.classList.add('active');
+                overlay.classList.add('active');
+                document.body.classList.add('modal-open'); // Lock scroll
+                renderWishlistItems();
+            }
+        }
+
+        function addToWishlist(id) {
+            if(!loggedInUser) {
+                showToast("Please login to add items to your wishlist.", "error");
+                openLogin();
+                return;
+            }
+            
+            const product = products.find(p => p.id === id);
+            
+            // Check for duplicates
+            if(wishlist.some(item => item.id === id)) {
+                showToast("Item already in wishlist!", "info");
+                return;
+            }
+
+            wishlist.push(product);
+            updateWishlistCount();
+            renderWishlistItems();
+            showToast("Added to your Wishlist!", "success");
+        }
+
+        function removeFromWishlist(index) {
+            wishlist.splice(index, 1);
+            updateWishlistCount();
+            renderWishlistItems();
+            showToast("Removed from Wishlist", "info");
+        }
+
+        function moveWishlistToCart(index) {
+            const product = wishlist[index];
+            addToCart(product.id);
+            removeFromWishlist(index);
+        }
+
+        function updateWishlistCount() {
+            document.getElementById('wishlist-count').innerText = wishlist.length;
+        }
+
+        function renderWishlistItems() {
+            const container = document.getElementById('wishlist-items');
+            container.innerHTML = '';
+            
+            if(wishlist.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--text-light); margin-top: 50px;">
+                        <i class="far fa-heart" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.3; color: var(--accent-red);"></i>
+                        <p>Your wishlist is empty.</p>
+                        <button onclick="toggleWishlist()" style="margin-top:20px; color:var(--accent-red); background:none; border:none; font-weight:600;">Find items to love</button>
+                    </div>`;
+            } else {
+                wishlist.forEach((p, index) => {
+                    const convertedPrice = (p.price * exchangeRates[currentCurrency]).toFixed(2);
+                    container.innerHTML += `
+                        <div class="wishlist-item">
+                            <img src="${p.img}" alt="${p.name}">
+                            <div class="wishlist-item-details">
+                                <div class="wishlist-item-title">${p.name}</div>
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <div class="wishlist-item-price">${currencySymbols[currentCurrency]}${convertedPrice}</div>
+                                </div>
+                                <div class="wishlist-actions">
+                                    <button class="btn-wish-action btn-wish-remove" onclick="removeFromWishlist(${index})"><i class="fas fa-trash"></i></button>
+                                    <button class="btn-wish-action btn-wish-cart" onclick="moveWishlistToCart(${index})">Add to Cart <i class="fas fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+            }
+        }
+
+        // ================= CART LOGIC =================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            let icon = type === 'success' ? 'check' : type === 'info' ? 'info-circle' : 'times';
+            let title = type === 'success' ? 'Success' : type === 'info' ? 'Info' : 'Error';
+
+            toast.innerHTML = `<div class="toast-icon-bg"><i class="fas fa-${icon}"></i></div><div class="toast-content"><div class="toast-title">${title}</div><div class="toast-msg">${message}</div></div>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.add('show'));
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3500);
+        }
+
+        function addToCart(id) {
+            if(!loggedInUser) {
+                showToast("Please login to add items to your cart.", "error");
+                openLogin();
+                return;
+            }
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartCount();
+            renderCartItems();
+            showToast(`${product.name} added to cart!`, 'success');
+            if(cart.length === 1 && !document.getElementById('wishlist-drawer').classList.contains('active')) toggleCart();
+        }
+
+        function updateCartCount() {
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('overlay');
+            const isActive = drawer.classList.contains('active');
+            
+            closeAllDrawers(); // Ensure other drawers close
+            
+            if(!isActive) {
+                drawer.classList.add('active');
+                overlay.classList.add('active');
+                document.body.classList.add('modal-open');
+                renderCartItems();
+            }
+        }
+        
+        function closeAllDrawers() {
+            document.getElementById('cart-drawer').classList.remove('active');
+            document.getElementById('wishlist-drawer').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            let total = 0;
+            if (cart.length === 0) {
+                container.innerHTML = `<div style="text-align: center; color: var(--text-light); margin-top: 50px;"><i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.3;"></i><p>Your cart is empty.</p><button onclick="toggleCart()" style="margin-top:20px; color:var(--primary); background:none; border:none; font-weight:600;">Go Shopping</button></div>`;
+            } else {
+                cart.forEach((p, index) => {
+                    const convertedPrice = (p.price * exchangeRates[currentCurrency]).toFixed(2);
+                    total += parseFloat(convertedPrice);
+                    container.innerHTML += `<div class="cart-item"><img src="${p.img}" alt="${p.name}"><div class="cart-item-details"><div class="cart-item-title">${p.name}</div><div style="font-size: 0.8rem; color: #888;">${p.city}</div><div style="display:flex; justify-content:space-between; align-items:center;"><div class="cart-item-price">${currencySymbols[currentCurrency]}${convertedPrice}</div><button class="cart-remove-btn" onclick="removeFromCart(${index})"><i class="fas fa-trash-alt"></i> Remove</button></div></div></div>`;
+                });
+            }
+            document.getElementById('cart-total-price').innerText = `${currencySymbols[currentCurrency]}${total.toFixed(2)}`;
+        }
+
+        function removeFromCart(index) { cart.splice(index, 1); renderCartItems(); updateCartCount(); }
+
+        function filterByCity(city, element) {
+            document.querySelectorAll('.filter-list li').forEach(li => li.classList.remove('active'));
+            element.classList.add('active');
+            if (document.getElementById('shop-view').style.display === 'none') scrollToShop();
+            if (city === 'All') renderProducts(products, 'product-grid');
+            else renderProducts(products.filter(p => p.city === city), 'product-grid');
+        }
+
+        function handleSearchEnter(e) {
+            if(e.key === 'Enter') searchProducts();
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            scrollToShop();
+            renderProducts(products.filter(p => p.name.toLowerCase().includes(query) || p.city.toLowerCase().includes(query)), 'product-grid');
+        }
+
+        // ================= CHECKOUT =================
+        function openCheckout() {
+            if(cart.length === 0) return showToast("Your cart is currently empty!", "error");
+            toggleCart(); 
+            document.getElementById('checkout-modal').style.display = 'flex';
+        }
+
+        function closeCheckout() { document.getElementById('checkout-modal').style.display = 'none'; }
+
+        function selectPayment(element, method) {
+            document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll('.payment-form').forEach(el => el.style.display = 'none');
+            element.classList.add('selected');
+            document.getElementById(method + '-form').style.display = 'block';
+            currentPayment = method;
+        }
+
+        function processPayment() {
+            const address = document.getElementById('global-address').value.trim();
+            if (!address) return showToast("Please enter a shipping address", "error");
+
+            if (currentPayment === 'gcash' && !document.getElementById('gcash-number').value.trim()) return showToast("Please enter GCash Number", "error");
+            else if (currentPayment === 'paypal' && !document.getElementById('paypal-email').value.trim()) return showToast("Please enter PayPal Email", "error");
+            else if (currentPayment === 'card') {
+                if(!document.getElementById('card-number').value.trim() || !document.getElementById('card-expiry').value.trim() || !document.getElementById('card-cvv').value.trim()) return showToast("Please fill in Card Details", "error");
+            }
+            else if (currentPayment === 'cod' && !document.getElementById('cod-contact').value.trim()) return showToast("Please enter Contact Number", "error");
+
+            const btn = document.querySelector('#checkout-modal .checkout-btn');
+            const originalText = btn.innerText;
+            btn.innerText = 'Processing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                closeCheckout();
+                showToast(`Payment via ${currentPayment.toUpperCase()} successful! Order placed.`, "success");
+                cart = []; updateCartCount();
+                btn.innerText = originalText; btn.disabled = false;
+                document.querySelectorAll('.form-control').forEach(i => i.value = '');
+            }, 2000);
+        }
+
+        // ================= SETTINGS & TRANSLATION =================
+        function toggleTheme() {
+            const body = document.body;
+            body.setAttribute('data-theme', body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+        }
+
+        function updateCurrency() {
+            currentCurrency = document.getElementById('currency-select').value;
+            // Retain the current search/filter state by re-triggering the click on the active filter
+            const activeFilter = document.querySelector('.filter-list li.active');
+            if(activeFilter) {
+                const cityText = activeFilter.innerText.trim();
+                if(cityText.includes('All Bulacan')) filterByCity('All', activeFilter);
+                else filterByCity(cityText, activeFilter);
+            }
+            renderHomeProducts(); 
+            renderCartItems();
+            renderWishlistItems();
+            
+            // Re-render modal price if open
+            if(activeModalProductId) openProductModal(activeModalProductId);
+        }
+
+        function changeLanguage() {
+            const lang = document.getElementById('lang-select').value;
+            const t = translations[lang];
+
+            // Translate Text Content
+            document.querySelectorAll('[data-lang-key]').forEach(el => {
+                const key = el.getAttribute('data-lang-key');
+                if (t[key]) el.innerText = t[key];
+            });
+
+            // Translate Placeholders
+            document.querySelectorAll('[data-lang-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-lang-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+
+            // If a product modal is currently open, refresh it to update description and text
+            if(activeModalProductId) {
+                openProductModal(activeModalProductId);
+            } else {
+                // Otherwise refresh the grids so 'Sold' and 'See More' texts update
+                // MODIFIED LOGIC: Don't call filterByCity here as it forces scrollToShop()
+                const activeFilter = document.querySelector('.filter-list li.active');
+                if(activeFilter) {
+                    const onClickAttr = activeFilter.getAttribute('onclick');
+                    const cityMatch = onClickAttr.match(/filterByCity\('([^']+)'/);
+                    const city = cityMatch ? cityMatch[1] : 'All';
+
+                    if (city === 'All') renderProducts(products, 'product-grid');
+                    else renderProducts(products.filter(p => p.city === city), 'product-grid');
+                }
+                renderHomeProducts();
+            }
+        }
+
+        // ================= AI CHATBOT LOGIC (GROQ API) =================
+        function toggleChatbot() {
+            const chat = document.getElementById('chatbot');
+            chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+            const tooltip = document.querySelector('.chatbot-tooltip');
+            if(chat.style.display === 'flex') tooltip.style.display = 'none';
+        }
+
+        function handleEnter(e) { if(e.key === 'Enter') sendMessage(); }
+
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const chatBox = document.getElementById('chat-box');
+            chatBox.innerHTML += `<div class="msg user">${message}</div>`;
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            const loadingId = 'loading-' + Date.now();
+            chatBox.innerHTML += `<div class="msg bot" id="${loadingId}"><i class="fas fa-ellipsis-h"></i></div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            if (GROQ_API_KEY === "YOUR_GROQ_API_KEY_HERE" || GROQ_API_KEY === "") {
+                document.getElementById(loadingId).remove();
+                chatBox.innerHTML += `<div class="msg bot" style="color:red">Error: Groq API Key is missing. Open the code and paste your key in the script.</div>`;
+                return;
+            }
+
+            const productContext = products.map(p => `${p.name} (${p.price} PHP)`).join(', ');
+            const systemPrompt = `You are BulaBot, a shopping assistant for BulaCart (Bulacan Heritage Store). Available products: ${productContext}. Answer in the current language of the user if possible. Be concise (max 2 sentences). Use emojis. If asked about payment, mention we accept GCash, COD, PayPal, and Cards.`;
+
+            try {
+                const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${GROQ_API_KEY}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: "llama-3.1-8b-instant",
+                        messages: [ { role: "system", content: systemPrompt }, { role: "user", content: message } ],
+                        max_tokens: 150
+                    })
+                });
+
+                const data = await response.json();
+                document.getElementById(loadingId).remove();
+
+                if (data.error) chatBox.innerHTML += `<div class="msg bot" style="color:red">API Error: ${data.error.message}</div>`;
+                else chatBox.innerHTML += `<div class="msg bot">${data.choices[0].message.content}</div>`;
+
+            } catch (error) {
+                if(document.getElementById(loadingId)) document.getElementById(loadingId).remove();
+                chatBox.innerHTML += `<div class="msg bot" style="color:red">Connection failed. Check console.</div>`;
+            }
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
